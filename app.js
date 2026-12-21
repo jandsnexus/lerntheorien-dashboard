@@ -4,13 +4,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='pp-lerntheorien-1';
 let S={plan:{},known:{},miss:{},best:0,bm:{},ans:{},t0:'09:00'};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+/* Version 2: Skinner-Block entfernt, gespeicherte Häkchen rücken auf */
+if((S.v||1)<2){const p={};for(const i in S.plan)if(+i!==5)p[+i>5?i-1:i]=1;S.plan=p;S.v=2}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fx=(el,k,ms=420,o={})=>{if(!still&&el?.animate)el.animate(k,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)',...o})};
+const cut=el=>{if(still)return;const s=document.createElement('i');s.className='cut';el.append(s);s.onanimationend=()=>s.remove();setTimeout(()=>s.remove(),700)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}stats()};
 const press=(bs,i)=>bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const bar=(l,v,p,k)=>`<button class="bar" data-k="${k}"><span>${l}</span><span>${v}</span><i style="--p:${p}%"></i></button>`;
 
 /* ---------- Tagesplan ---------- */
-const PLAN=[['Was ist Lernen?','Kapitel lesen, dann abdecken und laut aufsagen','#l-lernen',30],['Pawlow verstehen','Begriffe, Schema, zwei Gesetze, höhere Ordnung','#l-klassisch',55],['Karten: Lernen und Pawlow','Bis alle auf „Kann ich“ stehen','#karten',25],['Pause','Aufstehen, trinken, Handy weg',0,20],['Thorndike','Definition und drei Gesetze','#l-thorndike',30],['Skinner','Kontingenzschema, Verstärker, Relativität','#l-skinner',55],['Karten: Thorndike und Skinner','Danach die Verwechslungen lesen','#karten',25],['Pause','Richtig essen, raus an die Luft',0,45],['Zwei Fälle schreiben','Nico und Susi mit Zeitdruck, dann mit der Lösung vergleichen','#faelle',80],['Quiz','Beide Modi, Fehler wiederholen','#quiz',30],['Prüfungsformate','Aufbau und Gewichtung einprägen','#pruefung',15],['Letzte Runde am Abend','Alle Definitionen einmal abgedeckt aufsagen','#lernen',20]];
+const PLAN=[['Was ist Lernen?','Kapitel lesen, dann abdecken und laut aufsagen','#l-lernen',30],['Pawlow verstehen','Begriffe, Schema, zwei Gesetze, höhere Ordnung','#l-klassisch',55],['Karten: Lernen und Pawlow','Bis alle auf „Kann ich“ stehen','#karten',25],['Pause','Aufstehen, trinken, Handy weg',0,15],['Thorndike','Definition und drei Gesetze','#l-thorndike',30],['Karten: Thorndike','Danach die Verwechslungen lesen','#karten',15],['Pause','Richtig essen, raus an die Luft',0,30],['Zwei Fälle schreiben','Nico und die Maus mit Zeitdruck, dann mit der Lösung vergleichen','#faelle',75],['Quiz','Beide Modi, Fehler wiederholen','#quiz',25],['Prüfungsformate','Aufbau und Gewichtung einprägen','#pruefung',15],['Letzte Runde','Alle Definitionen einmal abgedeckt aufsagen','#lernen',15]];
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const plan=()=>{const [h,m]=(S.t0||'09:00').split(':').map(Number),s=h*60+m,cur=PLAN.findIndex((_,i)=>!S.plan[i]);let t=s,at=s;
 $('#plan').innerHTML=PLAN.map((p,i)=>{if(i===cur)at=t;const o=`<li class="${S.plan[i]?'done':i===cur?'cur':''}"><time>${hm(t)}</time><div>${p[2]?`<a href="${p[2]}">${p[0]}</a>`:`<b>${p[0]}</b>`}<small>${p[3]} Min. ${p[1]}</small></div><input type="checkbox" id="pl${i}" aria-label="${p[0]} erledigt" ${S.plan[i]?'checked':''}></li>`;t+=p[3];return o}).join('');
@@ -38,18 +43,26 @@ h.innerHTML=r.length?r.map(c=>`<dt>${c.f}</dt><dd>${c.b}</dd>`).join(''):'<dd st
 
 /* ---------- Schema: klassisches Konditionieren ---------- */
 const EX=[['Pawlows Hund','Futter','Glockenton','Speichelfluss'],['Marie','Angeschrien werden','Frau Grobe','Angst, Weinen'],['Spritze','Stich, Schmerz','Spritze','Angst'],['Alte Dame','Schmerz beim Sturz','Treppe','Angst'],['Nico','Speichelfluss','Kinder der Gruppe','Ekel']];
+const SO=['<b>Vor dem Lernen</b>Der unbedingte Reiz löst ohne Lernprozess eine angeborene Reaktion aus.','<b>Vor dem Lernen</b>Der neutrale Reiz führt zu keiner spezifischen Reaktion.','<b>Gesetz der Kontiguität</b>Beide Reize treten (meist) mehrmals in zeitlicher und räumlicher Nähe auf.','<b>Nach dem Lernen</b>Der frühere neutrale Reiz ist jetzt der bedingte Reiz und löst allein die erlernte Reaktion aus.'];
 let ei=0,si=0;$('#ex').innerHTML=EX.map(e=>`<button>${e[0]}</button>`).join('');
 const eb=$$('#ex button'),sb=$$('#steps button');
 const sig=()=>{const e=EX[ei],u=si===0||si===2,n=si>0;press(eb,ei);press(sb,si);
 $('#n1').innerHTML=`<b>UCS</b>${e[1]}`;$('#n2').innerHTML=`<b>${si===3?'CS':'NS'}</b>${e[2]}`;$('#n3').innerHTML=si===1?'<b>Reaktion</b>keine spezifische':`<b>${si===3?'CR':'UCR'}</b>${e[3]}${si===3?', erlernt':', angeboren'}`;
-$('#n1').classList.toggle('on',u);$('#p1').classList.toggle('on',u);$('#n2').classList.toggle('on',n);$('#p2').classList.toggle('on',si>1);$('#n3').classList.toggle('on',si!==1)};
+$('#n1').classList.toggle('on',u);$('#p1').classList.toggle('on',u);$('#n2').classList.toggle('on',n);$('#p2').classList.toggle('on',si>1);$('#n3').classList.toggle('on',si!==1);$('#so').innerHTML=SO[si]};
 eb.forEach((b,i)=>b.onclick=()=>{ei=i;sig()});sb.forEach((b,i)=>b.onclick=()=>{si=i;sig()});
 
-/* ---------- Kontingenz ---------- */
-const KO=[[['Positive Verstärkung',1,'Ratte 1 bekommt Futter.'],['Bestrafung 2. Art',0,'Ratte 4 verliert ihr Futter.']],[['Bestrafung 1. Art',0,'Ratte 3 bekommt einen Stromschlag.'],['Negative Verstärkung',1,'Ratte 2 schaltet den Strom ab.']]];
-let ka=1,kb=1;const A=$$('#ka button'),B=$$('#kb button');
-const kon=()=>{press(A,ka);press(B,kb);const r=KO[ka][kb];$('#ko').className='out'+(r[1]?'':' pn');$('#ko').innerHTML=`<b>${r[0]}</b>Das Verhalten wird <strong>${r[1]?'häufiger':'seltener'}</strong> gezeigt.<br><span class="dim">${r[2]}</span>`};
-A.forEach((b,i)=>b.onclick=()=>{ka=i;kon()});B.forEach((b,i)=>b.onclick=()=>{kb=i;kon()});
+/* ---------- Thorndikes Katze ---------- */
+const ACT=['Kratzen','Beißen','Miauen','Springen','Rütteln'];
+let fail=5,sat=0,runs=[];
+const cat=(msg,tried=[])=>{$('#cb2').innerHTML=runs.slice(-9).map((n,i,a)=>`<span class="${i===a.length-1?'new':''}" style="--n:${n}"><b>${n}</b><i></i></span>`).join('');
+$('#acts').innerHTML=tried.map((t,i)=>`<span class="${t==='Hebel'?'hit':''}" style="--d:${i*90}ms">${t}</span>`).join('');$('#co').innerHTML=msg};
+const run=()=>{if(sat)return cat('<b>Gesetz der Bereitschaft</b>Die Katze ist satt. Ohne Bedürfnis probiert sie nichts aus und lernt nichts.');
+const t=[...shuf(ACT).slice(0,fail),'Hebel'];runs.push(t.length);const was=fail;fail=Math.max(0,fail-1);
+cat(was?'<b>Effektgesetz</b>Nur der Hebel führt zum Futter. Erfolglose Versuche werden immer weniger.':'<b>Gelernt</b>Sie drückt sofort den Hebel. Das erfolgreiche Verhalten bleibt.',t)};
+$('#run').onclick=()=>{run();cut($('#co'))};
+$('#sat').onclick=e=>{sat^=1;e.currentTarget.setAttribute('aria-pressed',!!sat);cat(sat?'<b>Gesetz der Bereitschaft</b>Die Katze ist satt. Starte einen Durchgang und schau, was passiert.':'<b>Gesetz der Bereitschaft</b>Sie hat wieder Hunger. Jetzt liegt ein Bedürfnis vor.')};
+$('#rest').onclick=()=>{fail=Math.min(5,fail+2);cat('<b>Frequenzgesetz</b>Lange nicht geübt: Das Verhalten wird teilweise verlernt. Der nächste Durchgang braucht mehr Versuche.')};
+run();run();
 
 /* ---------- Abdecken ---------- */
 $('#hide').onclick=e=>{const on=$('#lt').classList.toggle('hid');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Aufdecken':'Abdecken';$$('.k.sh').forEach(k=>k.classList.remove('sh'))};
@@ -62,8 +75,8 @@ const deck=()=>{Q=shuf(pool().filter(c=>!S.known[c.id]));flip=0;hist=[];card()};
 const card=()=>{const n=pool(),c=Q[0],el=$('#card');$('#cinfo').textContent=`${n.filter(x=>S.known[x.id]).length} von ${n.length} sitzen`;
 $('#yes').disabled=$('#no').disabled=!c;$('#undo').disabled=!hist.length;el.className=flip?'back':'';
 el.innerHTML=c?(flip?`<small>${c.f}</small><span>${c.b}</span>`:`<small>${TOP[c.t]}</small><b>${c.f}</b><small>Sag die Antwort laut, dann tippen</small>`):'<b>Alles gewusst.</b><span>Wähle ein anderes Thema oder starte dieses neu.</span>'};
-$('#card').onclick=()=>{if(Q[0]){flip^=1;card()}};
-const go=k=>{const c=Q.shift();if(!c)return;hist.push([c,k]);if(k)S.known[c.id]=1;else{S.miss[c.id]=(S.miss[c.id]||0)+1;Q.splice(Math.min(4,Q.length),0,c)}flip=0;save();card()};
+$('#card').onclick=()=>{if(Q[0]){flip^=1;card();fx($('#card'),[{transform:'perspective(1000px) rotateY(88deg)',filter:'brightness(2)'},{transform:'none',filter:'none'}],460)}};
+const go=k=>{const c=Q.shift();if(!c)return;hist.push([c,k]);if(k)S.known[c.id]=1;else{S.miss[c.id]=(S.miss[c.id]||0)+1;Q.splice(Math.min(4,Q.length),0,c)}flip=0;save();card();const C=$('#card');if(k){cut(C);fx(C,[{transform:'translateY(-26px) scale(1.03)',opacity:.2},{transform:'none',opacity:1}],380)}else fx(C,[{transform:'translateX(-9px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'none'}],300)};
 $('#yes').onclick=()=>go(1);$('#no').onclick=()=>go(0);
 $('#undo').onclick=()=>{const h=hist.pop();if(!h)return;if(h[1])delete S.known[h[0].id];else{Q.splice(Q.lastIndexOf(h[0]),1);S.miss[h[0].id]--}Q.unshift(h[0]);flip=0;save();card()};
 $('#creset').onclick=()=>{pool().forEach(c=>delete S.known[c.id]);save();deck()};
@@ -80,10 +93,10 @@ B.innerHTML=`<p class="big">${p} %</p><p>${pts} von ${max} richtig. ${miss.lengt
 const m=[...miss];if($('#qr'))$('#qr').onclick=()=>quiz(m);$('#qn').onclick=()=>quiz();return}
 const head=`<p class="dim">Frage ${qi+1} von ${ql.length}</p>`,next='<button class="btn b" id="qx">Weiter</button>';
 if(mode){B.innerHTML=head+`<h3 style="margin-top:0">${q[0]}</h3><div class="op">${q[1].map(o=>`<button>${o}</button>`).join('')}</div><div id="qw"></div>`;
-const bs=$$('.op button');bs.forEach((b,i)=>b.onclick=()=>{if($('#qx'))return;max++;const ok=i===q[2];if(ok)pts++;else{b.classList.add('no');miss.push(q)}bs[q[2]].classList.add('ok');$('#qw').innerHTML=`<p class="why ${ok?'ok':'no'}"><b>${ok?'Richtig.':'Falsch.'}</b> ${q[3]}</p><br>${next}`;$('#qx').onclick=()=>{qi++;ask()}})}
+const bs=$$('.op button');bs.forEach((b,i)=>b.onclick=()=>{if($('#qx'))return;max++;const ok=i===q[2];if(ok)pts++;else{b.classList.add('no');miss.push(q)}bs[q[2]].classList.add('ok');$('#qw').innerHTML=`<p class="why ${ok?'ok':'no'}"><b>${ok?'Richtig.':'Falsch.'}</b> ${q[3]}</p><br>${next}`;cut(ok?b:bs[q[2]]);if(!ok)fx(b,[{transform:'translateX(-8px)'},{transform:'translateX(7px)'},{transform:'none'}],260);$('#qx').onclick=()=>{qi++;ask();fx($('#qb'),[{opacity:.1,transform:'translateX(36px)'},{opacity:1,transform:'none'}],340)}})}
 else{const st=shuf(q[1]),a=[];B.innerHTML=head+`<h3 style="margin-top:0">${q[0]}</h3>${st.map((s,i)=>`<div class="st"><span>${s[0]}</span><div class="rf" data-i="${i}"><button aria-pressed="false">Richtig</button><button aria-pressed="false">Falsch</button></div></div>`).join('')}<br><button class="btn" id="qc" disabled>Prüfen</button>`;
 $$('.rf').forEach((r,i)=>{const bs=[...r.children];bs.forEach((b,j)=>b.onclick=()=>{if($('#qx'))return;press(bs,j);a[i]=j?0:1;$('#qc').disabled=st.some((_,k)=>a[k]==null)})});
-$('#qc').onclick=e=>{let ok=0;st.forEach((s,i)=>{const r=a[i]===s[1];ok+=r;$$('.st')[i].insertAdjacentHTML('beforeend',`<p class="why ${r?'ok':'no'}"><b>${r?'Stimmt.':'Leider nein.'}</b> Die Aussage ist ${s[1]?'richtig':'falsch'}. ${s[2]}</p>`)});pts+=ok;max+=4;if(ok<4)miss.push(q);e.target.outerHTML=`<p><b>${ok} von 4</b></p>${next}`;$('#qx').onclick=()=>{qi++;ask();$('#quiz').scrollIntoView()}}}};
+$('#qc').onclick=e=>{let ok=0;st.forEach((s,i)=>{const r=a[i]===s[1];ok+=r;$$('.st')[i].insertAdjacentHTML('beforeend',`<p class="why ${r?'ok':'no'}"><b>${r?'Stimmt.':'Leider nein.'}</b> Die Aussage ist ${s[1]?'richtig':'falsch'}. ${s[2]}</p>`)});pts+=ok;max+=4;if(ok<4)miss.push(q);$$('.why.ok').forEach(cut);e.target.outerHTML=`<p><b>${ok} von 4</b></p>${next}`;$('#qx').onclick=()=>{qi++;ask();$('#quiz').scrollIntoView();fx($('#qb'),[{opacity:.1,transform:'translateX(36px)'},{opacity:1,transform:'none'}],340)}}}};
 const qm=$$('#qm button');qm.forEach((b,i)=>b.onclick=()=>{press(qm,i);mode=i;quiz()});
 
 /* ---------- Fälle ---------- */
@@ -93,10 +106,19 @@ $('#cb').innerHTML=CASES.map(c=>`<div class="case" id="c-${c.id}"><h3>${c.h}</h3
 $$('textarea').forEach(t=>{const k=t.id.slice(2);t.value=S.ans[k]||'';t.oninput=()=>{S.ans[k]=t.value;save()}});
 
 /* ---------- Ansichten ---------- */
-const V=$$('.view'),N=$$('nav a');
+const V=$$('.view'),N=$$('nav a');let last='';
+
+/* Glut und Asche über der Festung: läuft nur, solange die Startseite sichtbar ist */
+const ac=$('#ash'),ax=ac.getContext('2d');let ap=[],ar=0,on=0,tl=0;
+const size=()=>{const r=ac.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);ac.width=r.width*k;ac.height=r.height*k;ax.setTransform(k,0,0,k,0,0);ac.w=r.width;ac.h=r.height};
+const born=y=>({x:Math.random()*ac.w,y:y??ac.h+8,r:Math.random()*1.9+.6,v:Math.random()*26+12,s:Math.random()*6,h:Math.random()<.45});
+const tick=t=>{ar=0;if(!on)return;const dt=Math.min(.05,(t-tl)/1000||0);tl=t;ax.clearRect(0,0,ac.w,ac.h);for(const p of ap){p.y-=p.v*dt;p.x+=(Math.sin(t/900+p.s)*14+9)*dt;if(p.y<-8||p.x>ac.w+8)Object.assign(p,born());ax.globalAlpha=Math.min(1,p.y/ac.h*1.5)*(p.h?.95:.6);ax.fillStyle=p.h?'#ff9a56':'#cdb8ff';ax.beginPath();ax.arc(p.x,p.y,p.r,0,7);ax.fill()}ar=requestAnimationFrame(tick)};
+const ashes=v=>{on=v&&!still&&!document.hidden;if(on){size();if(!ap.length)ap=Array.from({length:46},()=>born(Math.random()*ac.h));if(!ar)ar=requestAnimationFrame(tick)}};
+addEventListener('resize',()=>on&&size());document.addEventListener('visibilitychange',()=>ashes(last==='start'));
+if(!still)addEventListener('scroll',()=>{if(last==='start'&&scrollY<700){$('#fort').style.transform=`translateY(${scrollY*.1}px)`;$('#scene circle').style.transform=`translateY(${scrollY*.28}px)`}},{passive:true});
 const route=()=>{const h=location.hash.slice(1)||'start',el=document.getElementById(h),v=el?.closest('.view')||V[0];
-V.forEach(x=>x.hidden=x!==v);document.body.dataset.view=v.id;N.forEach(a=>{const on=a.hash==='#'+v.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+V.forEach(x=>x.hidden=x!==v);document.body.dataset.view=v.id;if(last&&last!==v.id&&!still){const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}last=v.id;ashes(v.id==='start');N.forEach(a=>{const on=a.hash==='#'+v.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 if(el&&el!==v)el.scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',route);
-plan();stats();sig();kon();deck();quiz();route();
+plan();stats();sig();deck();quiz();route();
 }
