@@ -22,4 +22,4 @@ Lern-Dashboard für Pädagogik/Psychologie, 11. Klasse FOS: Lernbegriff, klassis
 
 Kein Build nötig: `index.html` im Browser öffnen. Der Fortschritt liegt im `localStorage` des Browsers.
 
-Die Festungsszene ist eine eigene Zeichnung (SVG in `index.html`). Der frühere Stand mit Skinner und Verstärkern liegt im Commit `7bba2ae`.
+Der Wald ist eine eigene Zeichnung (SVG in `index.html`). Die Festungs-Version liegt im Commit `e1b7520`, der frühere Stand mit Skinner und Verstärkern im Commit `7bba2ae`.
