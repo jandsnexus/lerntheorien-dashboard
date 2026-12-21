@@ -4,22 +4,19 @@ Lern-Dashboard für Pädagogik/Psychologie, 11. Klasse FOS: Lernbegriff, klassis
 
 ## Bereiche
 
-- **Start:** nächster Block, Gesamtfortschritt, Suche, Reiz-Reaktions-Schema, Thorndikes Katze als Modell, Tagesplan, schwache Karten
-- **Lernen:** komplette Zusammenfassung, Schlüsselbegriffe lassen sich abdecken
-- **Karten:** 37 Karteikarten nach Thema
+- **Lernen:** vier Kapitel (Lernen, Pawlow, Thorndike, Vergleich) mit „Einfach gesagt“, Eselsbrücken, Schema zum Durchtippen, Thorndikes Katze, Originalinhalten zum Abdecken und „Teste dich“
 - **Quiz:** Kprim-Fragen und Begriffe zuordnen
-- **Fälle:** 8 Übungsfälle mit Antwortfeld und Musterlösung
-- **Prüfung:** Aufgabentypen, Bewertung, Aufbau der Antwort
+- **Fälle:** 12 Übungsfälle mit Musterlösung; jede Zeilenangabe ist antippbar und zeigt die Stelle im Text. Dazu „So schreibst du eine Lösung“
 
 ## Dateien
 
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Aufbau und Zusammenfassung |
-| `data.js` | Karten, Quizfragen, Fälle |
+| `data.js` | Selbsttest-Fragen, Quizfragen, Fälle |
 | `app.js` | Logik |
 | `style.css` | Gestaltung |
 
 Kein Build nötig: `index.html` im Browser öffnen. Der Fortschritt liegt im `localStorage` des Browsers.
 
-Der Wald ist eine eigene Zeichnung (SVG in `index.html`). Die Festungs-Version liegt im Commit `e1b7520`, der frühere Stand mit Skinner und Verstärkern im Commit `7bba2ae`.
+Die Berge im Hintergrund sind eine eigene Zeichnung (SVG in `index.html`). Frühere Stände: Olivwald `7e21a54`, Festung `e1b7520`, mit Skinner `7bba2ae`.
