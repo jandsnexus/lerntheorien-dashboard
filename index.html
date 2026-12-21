@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lerntheorien Dashboard</title>
+<meta name="claude:search" content="Lern-Dashboard für Pädagogik/Psychologie, 11. Klasse FOS: Lernbegriff, klassisches Konditionieren, Thorndike und Skinner. Mit Fortschritt, Tagesplan, Suche, kompletter Zusammenfassung zum Abdecken, Karteikarten, Kprim-Quiz, Übungsfällen mit Musterlösung und Prüfungsformaten. Obsidianschwarz mit Glasflächen und violetten Akzenten. Auch: Lernzettel, Study Guide.">
+<meta name="theme-color" content="#07060b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="rock" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path fill="#07060b" d="M0 0H1200V900H0Z"/>
+<path fill="#14111d" d="M0 0H420L250 260L0 190Z"/><path fill="#0d0b14" d="M420 0H820L610 330L250 260Z"/><path fill="#15111f" d="M820 0H1200V240L900 210Z"/>
+<path fill="#1a1330" d="M820 0L900 210L610 330Z"/><path fill="#0f0d17" d="M1200 240V620L930 520L900 210Z"/><path fill="#13101c" d="M610 330L900 210L930 520L680 610Z"/>
+<path fill="#100d19" d="M0 190L250 260L190 600L0 540Z"/><path fill="#161124" d="M250 260L610 330L680 610L190 600Z"/><path fill="#0b0911" d="M0 540L190 600L330 900H0Z"/>
+<path fill="#15111f" d="M190 600L680 610L560 900H330Z"/><path fill="#0d0b14" d="M680 610L930 520L1010 900H560Z"/><path fill="#151022" d="M930 520L1200 620V900H1010Z"/>
+<path class="edge" fill="none" stroke="#8f69ff" stroke-opacity=".5" stroke-width="1.4" d="M820 0L900 210L610 330L680 610L190 600M900 210L930 520L1010 900M250 260L610 330"/>
+</svg>
+
+<nav class="glass" aria-label="Bereiche"><b>Lerntheorien</b>
+<a href="#start"><svg viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Start</a>
+<a href="#lernen"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Lernen</a>
+<a href="#karten"><svg viewBox="0 0 24 24"><path d="M3 8h13v12H3zM7 8V4h14v12h-5"/></svg>Karten</a>
+<a href="#quiz"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M12 6h8M4 13l2 2 3-4M12 13h8M12 19h8M4 19h4"/></svg>Quiz</a>
+<a href="#faelle"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Fälle</a>
+<a href="#pruefung"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Prüfung</a>
+</nav>
+
+<main>
+<section id="start" class="view"><div class="w">
+<h1>Lerntheorien</h1>
+<p class="dim" style="margin:6px 0 0">Pädagogik und Psychologie, 11. Klasse</p>
+<div class="find"><input id="q" type="search" placeholder="Begriff suchen, z. B. Kontiguität" aria-label="Begriff suchen" autocomplete="off"><dl id="hits" class="glass" hidden></dl></div>
+<div class="dash">
+<div class="glass now s7" id="now"></div>
+<div class="glass s5"><h2>Gesamtfortschritt</h2><div class="ring"><svg viewBox="0 0 120 120" role="img" aria-labelledby="rt"><circle cx="60" cy="60" r="50"/><circle class="v" id="rv" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/><text x="60" y="69" id="rt">0 %</text></svg>
+<dl><dt>Plan</dt><dd id="s1"></dd><dt>Karten</dt><dd id="s2"></dd><dt>Fälle</dt><dd id="s4"></dd><dt>Quiz</dt><dd id="s3"></dd></dl></div><p class="dim" style="font-size:14px;margin:12px 0 0">Alle vier zählen gleich. Ein Fall zählt ab 200 Zeichen.</p></div>
+<div class="glass s7"><h2>Klassisches Konditionieren</h2><div class="scroll" id="ex"></div>
+<div class="sig"><div class="c"><div class="nd" id="n1"></div><div class="nd" id="n2"></div></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="p1" d="M0 25C55 25 45 50 100 50"/><path id="p2" d="M0 75C55 75 45 50 100 50"/></svg><div class="nd mid" id="n3"></div></div>
+<div class="seg" id="steps"><button>Angeboren</button><button>Neutral</button><button>Koppeln</button><button>Gelernt</button></div></div>
+<div class="glass s5"><h2>Verstärkung oder Bestrafung?</h2><div class="kq"><span class="dim">Der Reiz ist</span><div class="seg" id="ka"><button>angenehm</button><button>unangenehm</button></div><span class="dim">Nach dem Verhalten</span><div class="seg" id="kb"><button>kommt er dazu</button><button>fällt er weg</button></div></div><div class="out" id="ko" aria-live="polite"></div></div>
+<div class="glass s7"><h2>Dein Tagesplan</h2><div class="row"><label for="t0">Start</label><input type="time" id="t0" value="09:00"><span class="dim" id="tend"></span></div><ol id="plan"></ol></div>
+<div class="s5" style="padding:0;display:grid;gap:14px;align-content:start"><div class="glass" style="padding:18px"><h2>Karten nach Thema</h2><div id="tb"></div></div>
+<div class="glass" style="padding:18px"><h2>Quiz</h2><div id="qbars"></div></div>
+<div class="glass" style="padding:18px"><h2>Das sitzt noch nicht</h2><ul class="weak" id="weak"></ul></div></div>
+</div>
+<p class="dim" style="font-size:14px;margin-top:18px">Dein Fortschritt wird in diesem Browser gespeichert. „Ergänzt“ heißt: stand nicht auf deinen Blättern. „Korrigiert“ heißt: stand dort anders.</p>
+</div></section>
+
+<section id="lernen" class="view">
+<div class="sub scroll"><button id="hide" aria-pressed="false">Abdecken</button><a href="#l-lernen">Lernen</a><a href="#l-klassisch">Pawlow</a><a href="#l-thorndike">Thorndike</a><a href="#l-skinner">Skinner</a><a href="#l-vergleich">Verwechslungen</a></div>
+<div class="w" id="lt" style="padding-top:8px">
+<p style="margin-top:14px">Lies ein Kapitel, tippe oben auf <b>Abdecken</b> und sag die geschwärzten Begriffe laut auf. Antippen deckt sie wieder auf.</p>
+
+<article id="l-lernen">
+<h2>Was ist Lernen?</h2>
+<div class="def"><small>Definition, wörtlich können</small><p>Lernen ist ein <span class="k">nicht beobachtbarer Prozess</span>, der durch <span class="k">Erfahrung und Übung</span> zustande kommt und durch den ein <span class="k">Verhalten sowie Erleben</span> <span class="k">relativ dauerhaft</span> erworben oder verändert und <span class="k">gespeichert</span> wird.</p></div>
+<p>Der Mensch ist ein lernendes Wesen und von Natur aus auf Lernen angewiesen. Lernen meint nicht nur Schulwissen. Für die Psychologie ist es zunächst der Aufbau neuer oder die Änderung bestehender Verhaltens- und Erlebensweisen als Folge von Erfahrung und Übung.</p>
+<h3>Vier Merkmale, an denen du Lernen erkennst</h3>
+<ol>
+<li><span class="k">Nicht beobachtbar</span>: Sichtbar ist nur das Ergebnis, also das Verhalten. Zum Prozess gehören die Aneignung sowie die Verarbeitung und Speicherung von Informationen.</li>
+<li><span class="k">Aufbau oder Änderung</span> von Erlebens- und Verhaltensweisen.</li>
+<li><span class="k">Relativ dauerhaft</span>: über längere Zeit verfügbar. Gelingt etwas einmal zufällig und danach nicht mehr, wurde es nicht gelernt.</li>
+<li>Durch <span class="k">Erfahrung und Übung</span>: immer in Auseinandersetzung mit bestimmten Umweltsituationen.</li>
+</ol>
+<h3>Was kein Lernen ist</h3>
+<div class="g2">
+<div class="box"><h4>Reifungsvorgänge</h4><p><span class="k">Nicht beobachtbare Prozesse</span> der Veränderung des Organismus aufgrund von <span class="k">genetischen Faktoren</span>. Sie sind innere Vorgänge, genetisch gesteuert, laufen nach inneren Gesetzmäßigkeiten ab und brauchen <span class="k">keine Erfahrung oder Übung</span>.</p><p>Beispiele: Entwicklung der Sprachmuskulatur oder des Nervengewebes.</p></div>
+<div class="box"><h4>Angeborene Reaktionsweisen</h4><p><span class="k">Reflexhaftes Verhalten</span>, das <span class="k">ab der Geburt</span> vorhanden und für das <span class="k">Überleben</span> des Kindes notwendig ist.</p><p>Beispiele: Saugen an der Mutterbrust, Greifreflex, Unlustschreien, Angst vor lauten Geräuschen.</p><p style="color:var(--dim)">Auf deinem Blatt als „nicht prüfungsrelevant“ markiert. Du brauchst es trotzdem, um bei Pawlow UCS und UCR zu verstehen.</p></div>
+<div class="box"><h4>Zustände des Organismus</h4><p><span class="k">Vorübergehende oder andauernde Zustände</span>, die nicht gelernt und nicht durch Übung entstanden sind.</p><p>Beispiele: Ermüdung, Rausch, Drogen, Krankheit.</p><p style="color:var(--dim)">Ebenfalls als „nicht prüfungsrelevant“ markiert.</p></div>
+</div>
+<h3>Reifung und Lernen brauchen einander</h3>
+<p>Beide <span class="k">bedingen sich gegenseitig</span> und stehen in einer <span class="k">Wechselwirkung</span>. Durch Reifung sind bestimmte Funktionen des Organismus vorhanden, damit Lernprozesse überhaupt wirken. Fehlt umgekehrt Förderung durch Übung, bleiben Reifung und Entwicklung zurück.</p>
+<p>Für Erzieherinnen und Erzieher heißt das: Förderung ist in <span class="k">optimalen Zeiträumen</span> am erfolgreichsten. Zu frühes Training, das Lernen beschleunigen soll, oder zu spät beginnende Förderung birgt das Risiko, dass der Zeitraum verstreicht, in dem das Kind für bestimmte Verhaltensweisen besonders empfänglich ist.</p>
+<h3>Wie gelernt wird</h3>
+<div class="g2">
+<div class="box"><h4>Intentionales Lernen</h4><p><span class="k">Beabsichtigt.</span> <b>Selbstgesteuert</b>: Die Person lernt mit Absicht und ohne Hilfe anderer. <b>Fremdgesteuert</b>: Andere unterstützen und lösen bewusst bestimmte Lernprozesse aus.</p></div>
+<div class="box"><h4>Funktionales Lernen</h4><p><span class="k">Zufällig, ungeplant, ohne Absicht</span> und meist unbewusst.</p></div>
+</div>
+</article>
+
+<article id="l-klassisch">
+<h2>Klassisches Konditionieren nach Pawlow</h2>
+<div class="def"><small>Definition, wörtlich können</small><p>Klassisches Konditionieren bezeichnet den Prozess der <span class="k">wiederholten Koppelung</span> eines <span class="k">neutralen Reizes</span> mit einem <span class="k">unbedingten Reiz</span>. Dabei wird der ursprünglich neutrale Reiz zu einem <span class="k">bedingten Reiz</span>, der eine <span class="k">bedingte Reaktion</span> auslöst.</p></div>
+<p><b>Einordnung:</b> Die Theorie geht auf Iwan Petrowitsch Pawlow zurück und gehört zum <span class="k">Behaviorismus</span>. „Klassisch“ heißt sie, weil sie eine erste und grundlegende Lerntheorie der Psychologie ist. „Bedingt“ und „konditioniert“ bedeuten dasselbe, ebenso „unbedingt“ und „unkonditioniert“.</p>
+<div class="box"><h4 style="margin-top:0">Zu Pawlow</h4><p>Geboren am 14. September 1849 in Rjasan, Professor an der Militärmedizinischen Akademie in St. Petersburg, Nobelpreis für Physiologie 1904, gestorben am 27. Februar 1936 in St. Petersburg. Bei seiner Forschung fiel ihm auf, dass Hunde nicht erst beim Futter Speichel absonderten, sondern schon, wenn sie die futtergebende Person sahen oder ihre Schritte hörten.</p></div>
+<h3>Die fünf Grundbegriffe</h3>
+<dl>
+<dt>UCS, unbedingter Reiz (unconditioned stimulus)</dt><dd>Reiz, der <span class="k">ohne vorangegangenen Lernprozess</span> eine angeborene Reaktion auslöst.</dd>
+<dt>UCR, unbedingte Reaktion (unconditioned response)</dt><dd><span class="k">Angeborene Reaktion</span>, die durch den UCS automatisch ausgelöst wird.</dd>
+<dt>NS, neutraler Reiz (neutral stimulus)</dt><dd>Reiz, der zu <span class="k">keiner spezifischen Reaktion</span> führt.</dd>
+<dt>CS, bedingter Reiz (conditioned stimulus)</dt><dd><span class="k">Ursprünglich neutraler Reiz</span>, der aufgrund mehrmaliger Koppelung mit einem UCS eine gelernte Reaktion bewirkt.</dd>
+<dt>CR, bedingte Reaktion (conditioned response)</dt><dd><span class="k">Erlernte Reaktion</span>, die durch den CS ausgelöst wird.</dd>
+</dl>
+<h3>Der Pawlowsche Hund: Konditionieren 1. Ordnung</h3>
+<p>Pawlow schnallte einen Hund auf einem Labortisch fest und maß mit einer Apparatur am Maul die Speichelabsonderung. Auf Futter speichelte der Hund sofort. Auf einen Glockenton reagierte er zunächst nicht. Dann ging der Glockenton dem Futter wiederholt direkt voraus. Nach einiger Zeit speichelte der Hund schon beim Ton, weil er gelernt hatte, dass Ton und Futter zusammenhängen. Später wurde die Theorie auf den Menschen übertragen.</p>
+<table class="sch"><tr><td><b class="c">UCS</b><span class="k">Futter</span></td><td><b class="c">UCR</b><span class="k">Speichelfluss</span>, angeboren</td></tr><tr><td><b class="c">NS</b><span class="k">Glockenton</span></td><td>keine spezifische Reaktion</td></tr><tr><td><b class="c">UCS + NS (Kontiguität)</b><span class="k">Futter + Glockenton</span></td><td><b class="c">UCR</b><span class="k">Speichelfluss</span></td></tr><tr><td><b class="c">CS</b><span class="k">Glockenton</span></td><td><b class="c">CR</b><span class="k">Speichelfluss</span>, erlernt</td></tr></table>
+<div class="def"><small>Merke</small><p>Das klassische Konditionieren 1. Ordnung braucht immer eine <span class="k">angeborene Reiz-Reaktions-Verbindung</span>, also einen Reiz, der automatisch eine Reaktion auslöst (Reflexe und reflexartige, emotionale Reaktionen). Beispiel: lauter Ton → Angstreaktion.</p></div>
+<h3>Zwei Gesetze</h3>
+<div class="g2">
+<div class="box"><h4>Gesetz der Kontiguität</h4><p>Eine Konditionierung erfolgt erst, wenn NS und UCS <span class="k">(meist) mehrmals</span> miteinander bzw. zeitlich kurz nacheinander auftreten und <span class="k">räumlich beieinander</span> liegen.</p><p><b>Ausnahme:</b> Manchmal reicht eine <span class="k">einmalige Koppelung</span>, besonders bei <span class="k">Ängsten</span>, z. B. Angst vor Hunden nach einem Hundebiss.</p></div>
+<div class="box"><h4>Gesetz der Reizgeneralisierung</h4><p>Ein Reiz, der mit dem bedingten Reiz <span class="k">Ähnlichkeit</span> hat, löst <span class="k">ebenfalls die bedingte Reaktion</span> aus.</p><p>Beispiel Marie: Sie weint auch bei der Vertretung, weil diese wie Frau Grobe eine große, runde Hornbrille und braune Haare hat.</p></div>
+</div>
+<h3>Konditionieren höherer Ordnung</h3>
+<p>Es baut nicht auf einer angeborenen, sondern auf einer <span class="k">bereits erlernten Reiz-Reaktions-Verbindung</span> auf. Der bedingte Reiz aus der 1. Ordnung (<span class="k">CS₁</span>) wird mit einem weiteren neutralen Reiz (<span class="k">NS₂</span>) gekoppelt. So entsteht ein weiterer bedingter Reiz (<span class="k">CS₂</span>), der eine weitere erlernte Reaktion auslöst (<span class="k">CR₂</span>). Das geht in immer höheren Ordnungen weiter: CS₂ mit NS₃ ergibt CS₃.</p>
+<div class="g2">
+<table class="sch" style="margin:0"><caption>1. Ordnung: Angst vor Spritzen</caption><tr><td><b class="c">UCS</b><span class="k">Stich, Schmerz</span></td><td><b class="c">UCR</b><span class="k">Angstreaktion</span>, angeboren</td></tr><tr><td><b class="c">NS</b><span class="k">Spritze</span></td><td>keine bestimmte Reaktion</td></tr><tr><td><b class="c">UCS + NS</b><span class="k">Schmerz + Spritze</span></td><td><b class="c">UCR</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">CS</b><span class="k">Spritze</span></td><td><b class="c">CR</b><span class="k">Angstreaktion</span>, erlernt</td></tr></table>
+<table class="sch" style="margin:0"><caption>Höhere Ordnung: Angst vor dem Arzt</caption><tr><td><b class="c">CS₁</b><span class="k">Spritze</span></td><td><b class="c">CR₁</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">NS₂</b><span class="k">Arzt</span></td><td>keine bestimmte Reaktion</td></tr><tr><td><b class="c">CS₁ + NS₂</b><span class="k">Spritze + Arzt</span></td><td><b class="c">CR₁</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">CS₂</b><span class="k">Arzt</span></td><td><b class="c">CR₂</b><span class="k">Angstreaktion</span></td></tr></table>
+</div>
+</article>
+
+<article id="l-thorndike">
+<h2>Lernen am Erfolg nach Thorndike</h2>
+<div class="def"><small>Definition, auch „Lernen durch Versuch und Irrtum“</small><p>Mit Lernen am Erfolg werden alle Lernprozesse bezeichnet, in deren Verlauf ein <span class="k">zufällig erfolgreiches Verhalten</span> <span class="k">beibehalten</span> wird, während <span class="k">erfolglose Verhaltensweisen</span> <span class="k">allmählich abnehmen</span> und schließlich gar nicht mehr gezeigt werden.</p></div>
+<div class="box"><p><b>Einordnung:</b> Edward L. Thorndike und B. F. Skinner gehören beide zum <span class="k">operanten Konditionieren</span> und damit zum <span class="k">Behaviorismus</span>: Nur beobachtbares Verhalten kann wissenschaftlich untersucht werden, der Mensch gilt als <span class="k">Black Box</span>. Skinner baute auf Thorndikes Untersuchungen auf.</p><p>Das klassische Konditionieren betont die Reize, die <span class="k">vor</span> einem Verhalten auftreten. Das operante Konditionieren begründet, welche Bedeutung die <span class="k">anschließenden Konsequenzen</span> haben.</p></div>
+<h3>Das Katzenexperiment</h3>
+<p><span class="tag">Ergänzt</span>Eine hungrige Katze sitzt in einem Käfig, draußen liegt Futter. Sie probiert vieles aus: kratzen, beißen, miauen. Zufällig betätigt sie den Mechanismus, die Tür geht auf, sie kommt an das Futter. Bei jeder Wiederholung lässt sie erfolglose Versuche mehr weg und öffnet die Tür schneller. Aus dem Experiment leitete Thorndike drei Gesetzmäßigkeiten ab:</p>
+<div class="g2">
+<div class="box"><h4>Gesetz der Bereitschaft</h4><p>Gelernt wird nur, wenn im Organismus eine <span class="k">Bereitschaft zum Lernen</span> vorhanden ist. Das ist der Fall, wenn ein <span class="k">Bedürfnis</span> vorliegt: Das Individuum will einen <span class="k">angenehmen Zustand herstellen oder aufrechterhalten</span> oder einen <span class="k">unangenehmen Zustand beseitigen, vermeiden oder beenden</span>.</p></div>
+<div class="box"><h4>Effektgesetz</h4><p>Aus einer <span class="k">Fülle von Verhaltensweisen</span> werden auf Dauer nur solche wieder gezeigt, die für den Organismus <span class="k">befriedigende Konsequenzen</span> nach sich ziehen. Verhaltensweisen ohne befriedigende Konsequenzen werden <span class="k">nicht wieder gezeigt</span>.</p></div>
+<div class="box"><h4>Frequenzgesetz</h4><p>Das zum Erfolg führende Verhalten wird erst durch eine gewisse Häufigkeit an <span class="k">Übung bzw. Wiederholung</span> erlernt. Durch <span class="k">mangelnde Übung</span> wird es wieder abgebaut und verlernt.</p></div>
+</div>
+</article>
+
+<article id="l-skinner">
+<h2>Lernen durch Verstärkung nach Skinner</h2>
+<div class="def"><small>Definition, wörtlich können</small><p>Lernen durch Verstärkung ist ein Prozess, in dessen Verlauf Verhaltensweisen aufgrund ihrer <span class="k">Konsequenzen</span> <span class="k">vermehrt gezeigt</span> werden.</p></div>
+<p><b>Grundannahme:</b> Die Konsequenzen, die auf ein Verhalten folgen, bestimmen dessen <span class="k">zukünftige Auftretenswahrscheinlichkeit</span>. Skinner entwickelte Thorndikes Lernen am Erfolg weiter, vor allem das <span class="k">Effektgesetz</span>.</p>
+<div class="box"><h4 style="margin-top:0">Zu Skinner</h4><p>Burrhus Frederic Skinner, geboren am 20. März 1904, Professor für Verhaltensforschung in Harvard, gestorben am 18. August 1990 in Cambridge. Als Behaviorist ging er davon aus, dass alles Verhalten erlernt ist und wieder verlernt werden kann. Psychologie soll sich nur auf objektiv beobachtbare Reize und die folgenden Konsequenzen richten. Bekannt wurde er mit Lernexperimenten an Tauben und Ratten.</p><p><span class="tag">Korrigiert</span>Dein Blatt nennt Panama als Geburtsort. Geboren wurde er in Susquehanna, Pennsylvania (USA).</p></div>
+<h3>Die Skinner-Box</h3>
+<p>Eine Ratte sitzt in einem Käfig, in dem sich ein Hebel befindet. Beim Erkunden drückt sie ihn irgendwann zufällig. Das Drücken hat eine bestimmte Konsequenz. Wird der Versuch öfter wiederholt, lernt die Ratte allmählich den Zusammenhang zwischen ihrem Verhalten und der Konsequenz. Je nach Versuch erlebten vier Ratten vier verschiedene Konsequenzen.</p>
+<h3>Das Kontingenzschema nach Skinner und Holland</h3>
+<p><b>Kontingenz</b> ist die <span class="k">Beziehung zwischen Verhalten und nachfolgender Konsequenz</span>. Violett: Das Verhalten wird häufiger. Schwarz: Es wird seltener.</p>
+<div class="kon">
+<div class="h">Reiz kommt dazu (+)</div><div class="h">Reiz fällt weg (−)</div>
+<div class="v"><b><span class="k">Positive Verstärkung</span></b>Angenehmes kommt.<br>Ratte 1 bekommt Futter und drückt häufiger.</div>
+<div class="p"><b><span class="k">Bestrafung 2. Art</span></b>Angenehmes fällt weg (Entzug).<br>Ratte 4 verliert ihr Futter und drückt seltener.</div>
+<div class="p"><b><span class="k">Bestrafung 1. Art</span></b>Unangenehmes kommt.<br>Ratte 3 bekommt einen Stromschlag und drückt seltener.</div>
+<div class="v"><b><span class="k">Negative Verstärkung</span></b>Unangenehmes fällt weg.<br>Ratte 2 schaltet den Strom ab und drückt häufiger.</div>
+</div>
+<div class="box"><p><span class="tag">Korrigiert</span>Auf deinem Blatt M3.2 steht bei Bestrafung 1. Art „3 & 4“ und bei 2. Art „1 & 2“. Richtig ist: 1. Art nur <b>Ratte 3</b>, 2. Art nur <b>Ratte 4</b>. Die Ratten 1 und 2 werden verstärkt.</p></div>
+<dl>
+<dt>Verstärkung</dt><dd>Der <span class="k">Prozess</span>, der dazu führt, dass ein Verhalten <span class="k">häufiger gezeigt</span> wird.</dd>
+<dt>Positive Verstärkung</dt><dd>Der Prozess, der dazu führt, dass ein Verhalten häufiger gezeigt wird, weil durch dieses <span class="k">angenehme Konsequenzen herbeigeführt oder aufrechterhalten</span> werden.</dd>
+<dt>Negative Verstärkung</dt><dd>Der Prozess, der dazu führt, dass ein Verhalten häufiger gezeigt wird, weil durch dieses <span class="k">unangenehme Konsequenzen verringert, beendet oder vermieden</span> werden.</dd>
+<dt>Bestrafung 1. Art</dt><dd>Der Prozess, bei dem ein Verhalten weniger oft gezeigt wird, weil ein <span class="k">unangenehmer Reiz</span> auf das unerwünschte Verhalten hin <span class="k">dargeboten</span> wird.</dd>
+<dt>Bestrafung 2. Art</dt><dd>Der Prozess, der dazu führt, dass ein Verhalten weniger häufig gezeigt wird, weil ein <span class="k">angenehmer Zustand beendet</span> oder die Möglichkeit verwehrt wird, ihn zu erreichen.</dd>
+</dl>
+<h3>Verstärker</h3>
+<div class="def"><small>Definition</small><p>Ein Verstärker ist jede <span class="k">Verhaltenskonsequenz</span>, welche die <span class="k">Auftretenswahrscheinlichkeit</span> eines Verhaltens <span class="k">erhöht</span>.</p></div>
+<div class="g2">
+<div class="box"><h4>Primäre Verstärker</h4><p><span class="k">Angeboren</span>, biologisch bestimmt, von Beginn des Lebens an wirksam. Sie befriedigen <span class="k">Grundbedürfnisse</span> und wirken ohne Lernprozess.</p><p>Essen, Schlaf, Ruhe, Zärtlichkeit, Körperkontakt, Zuwendung.</p></div>
+<div class="box"><h4>Sekundäre Verstärker</h4><p><span class="k">Erlernt</span>. Ursprünglich neutrale Reize, die erst durch <span class="k">wiederholte Koppelung mit primären Verstärkern</span> verstärkend wirken. Ein großer Teil unseres Verhaltens hängt heute mehr von ihnen ab als von primären.</p><p>Geld, gute Noten, Lob, Anerkennung, Statussymbole.</p></div>
+</div>
+<h4>Vier Arten sekundärer Verstärker</h4>
+<dl>
+<dt>Materielle Verstärker</dt><dd><span class="k">Gegenständliche Dinge</span>: Süßigkeiten, Schokolade, Kaffee, Spielzeug, Geschenke, Schmuck, Geld.</dd>
+<dt>Sozial-emotionale Verstärker</dt><dd><span class="k">Von Menschen ausgehende</span> angenehme Verhaltenskonsequenzen: Lob, Lächeln, Anerkennung, Umarmung, körperliche und emotionale Zuwendung. Sie haben wahrscheinlich die größte Bedeutung.</dd>
+<dt>Aktivitätsverstärker</dt><dd><span class="k">Als angenehm erlebte, angestrebte Tätigkeiten</span>: Fernsehen, Lesen, Kino, draußen spielen, Fußball, Shoppen.</dd>
+<dt>Symbolische Verstärker</dt><dd>Auszeichnungen als <span class="k">Sinnbild für Anerkennung</span>: Urkunden, Medaillen, Pokale.</dd>
+</dl>
+<div class="box"><p><b>Achtung, deine Blätter sind sich nicht einig:</b> M5 zählt Geld zu den materiellen Verstärkern. Die Zusammenfassung nennt Geld, Gutscheine und Macht als symbolische Verstärker, weil sie für verschiedenste Bedürfnisse wirksam werden können. Schreib bei Geld deshalb immer die Begründung dazu. Sicherer sind Beispiele wie Süßigkeiten (materiell) und Urkunde (symbolisch).</p></div>
+<h3>Relativität von Verstärkern</h3>
+<p>Verstärker sind <span class="k">relativ</span>: Sie wirken abhängig von der Person und damit <span class="k">von Person zu Person unterschiedlich</span>. Ob eine Konsequenz verstärkt, hängt ab von:</p>
+<div class="g2">
+<ul style="margin:0"><li><span class="k">Vorlieben und Interessen</span></li><li><span class="k">Alter und Entwicklungsstand</span></li><li><span class="k">momentaner Bedürfnislage</span></li><li>wie die Konsequenz <span class="k">wahrgenommen und interpretiert</span> wird</li></ul>
+<ul style="margin:0"><li><span class="k">Beziehung</span> zwischen verstärkender und verstärkter Person</li><li><span class="k">Situation</span> und andere Verstärker in der Umgebung</li><li><span class="k">Häufigkeit</span>, mit der die Konsequenz eingesetzt wird</li><li><span class="k">Intensität und Qualität</span> des Verstärkers</li></ul>
+</div>
+</article>
+
+<article id="l-vergleich">
+<h2>Das wird gern verwechselt</h2>
+<div class="g2" style="margin-top:18px">
+<div class="box"><h4>Negative Verstärkung und Bestrafung</h4><p>Frag zuerst: Wird das Verhalten <b>häufiger</b>? Dann ist es immer Verstärkung. „Negativ“ heißt nur, dass etwas <span class="k">wegfällt</span>.</p></div>
+<div class="box"><h4>Kontiguität und Kontingenz</h4><p>Kontiguität (Pawlow): <span class="k">zeitliche und räumliche Nähe</span> von NS und UCS. Kontingenz (Skinner): <span class="k">Beziehung zwischen Verhalten und Konsequenz</span>.</p></div>
+<div class="box"><h4>Verstärkung und Verstärker</h4><p>Verstärkung ist der <span class="k">Prozess</span>. Der Verstärker ist die <span class="k">Konsequenz</span>, die ihn auslöst.</p><p><span class="tag">Korrigiert</span>Im Schema V → K steht K für <b>Konsequenz</b>, nicht für Verstärker.</p></div>
+<div class="box"><h4>UCS und CS</h4><p>Der UCS wirkt <span class="k">von Geburt an</span>, der CS <span class="k">erst nach dem Lernen</span>. NS und CS sind immer <span class="k">derselbe Reiz</span>, nur vor und nach dem Lernprozess.</p></div>
+</div>
+<h3>Pawlow und Skinner im direkten Vergleich</h3>
+<table class="cmp"><thead><tr><th></th><th>Klassisch</th><th>Operant</th></tr></thead><tbody>
+<tr><th>Vertreter</th><td>Pawlow</td><td>Thorndike, Skinner</td></tr>
+<tr><th>Blick auf</th><td>Reize <b>vor</b> dem Verhalten</td><td>Konsequenzen <b>nach</b> dem Verhalten</td></tr>
+<tr><th>Gelernt wird</th><td>eine Reaktion auf einen neuen Reiz</td><td>wie oft ein Verhalten gezeigt wird</td></tr>
+<tr><th>Grundlage</th><td>angeborene Reflexe und Gefühlsreaktionen</td><td>aktiv gezeigtes Verhalten</td></tr>
+<tr><th>Gesetze</th><td>Kontiguität, Reizgeneralisierung</td><td>Bereitschaft, Effekt, Frequenz</td></tr>
+<tr><th>Tier</th><td>Hund mit Glocke</td><td>Katze im Käfig, Ratte mit Hebel</td></tr>
+<tr><th>Typische Frage</th><td>Warum löst X Angst oder Ekel aus?</td><td>Warum macht jemand etwas immer wieder?</td></tr>
+</tbody></table>
+</article>
+</div>
+</section>
+
+<section id="karten" class="view">
+<div class="w"><h2>Karteikarten</h2>
+<div class="chips scroll" id="ctop"></div>
+<p id="cinfo" aria-live="polite"></p>
+<button id="card"></button>
+<div class="two"><button class="btn o" id="no">Nochmal</button><button class="btn" id="yes">Kann ich</button></div>
+<div class="row" style="margin-bottom:26px"><button class="btn o" id="undo">Zurück</button><button class="btn o" id="creset">Dieses Thema neu starten</button></div>
+<details><summary>Alle Karten als Liste</summary><dl id="clist"></dl></details>
+</div>
+</section>
+
+<section id="quiz" class="view">
+<div class="w"><h2>Quiz</h2>
+<div class="chips scroll" id="qm"><button aria-pressed="true">Kprim: richtig oder falsch</button><button aria-pressed="false">Begriff zuordnen</button></div>
+<div id="qb" class="glass"></div></div>
+</section>
+
+<section id="faelle" class="view">
+<div class="w"><h2>Übungsfälle</h2>
+<p style="margin-top:10px">Schreib erst selbst, dann öffne die Lösung. In den Musterlösungen ist die Theorie normal gesetzt und der <span class="t"><b>Transfer violett</b></span>, so wie im Erwartungshorizont.</p>
+<div class="chips scroll" id="cn"></div>
+<div id="cb"></div></div>
+</section>
+
+<section id="pruefung" class="view">
+<div class="w"><h2>So sieht die Prüfung aus</h2>
+<p style="margin-top:10px">Neue Prüfungsformate, gültig ab dem Schuljahr 2026/27. In Schulaufgabe (SA) und Kurzarbeit (KA) können die drei Aufgabentypen variiert und kombiniert werden.</p>
+
+<h3>1. Situationsbasierte Aufgabe</h3>
+<ul><li>Alle Aufgaben beziehen sich auf <b>eine</b> Lernsituation.</li><li>Zwischen zwei Aufgaben zu zwei Theorien wählen kannst du <b>nur im Fachabitur</b>.</li><li>„<b>Erklären Sie …</b>“ heißt: Eine Theorie wird abgefragt.</li><li>„<b>Verdeutlichen Sie …</b>“ oder „<b>erläutern Sie …</b>“ heißt: Es wird keine Theorie abgefragt.</li><li><b>Neu:</b> Du musst kein Beispiel mehr selbst weiterentwickeln.</li></ul>
+<h4>So wird bewertet</h4>
+<div class="bars"><div style="width:44%">Darstellung ×1</div><div style="width:70%">Kenntnisse ×2</div><div style="width:100%">Anwendung und Transfer ×3</div></div>
+<p>Der Transfer zählt so viel wie Darstellung und Kenntnisse zusammen. Nur Definitionen aufzuschreiben reicht also nicht.</p>
+<h4>Aufbau deiner Antwort</h4>
+<ol class="flow">
+<li><b>Einleitung.</b> „Im Folgenden wird mit Hilfe der relevanten Annahmen der Theorie des Klassischen Konditionierens nach I. Pawlow erklärt, warum …“</li>
+<li><b>Theoretische Einordnung.</b> Vertreter, Behaviorismus, Definition der Theorie.</li>
+<li><b>Begriffe klären.</b> Nur die, die du für den Fall brauchst.</li>
+<li><b>Transfer.</b> Jeden Begriff mit einer Textstelle verknüpfen: Abkürzung in Klammern, Zitat oder „vgl.“ mit Zeilenangabe.</li></ol>
+
+<h3>2. Kprim-Aufgabe</h3>
+<p><span class="tag">Ergänzt</span>Dieses Blatt war nicht bei deinen Fotos. Allgemein gilt: Zu einer Frage gibt es vier Aussagen, und du entscheidest bei jeder einzeln, ob sie richtig oder falsch ist. Es können null bis vier Aussagen stimmen. Wie deine Lehrkraft Punkte vergibt, schau bitte auf dem Blatt nach.</p>
+<div class="box"><h4 style="margin-top:0">Tipp zu den Heilsteinen</h4><p><span class="tag">Ergänzt</span>Im Text zu Nico und Susi (Z. 12–17) empfiehlst du Nico einen Heilstein, weil es dir selbst seit einigen Wochen besser geht. Vermutlich gehört die Kprim-Aufgabe dazu und prüft, ob du Alltagswissen von Wissenschaft unterscheidest: Eine einzelne eigene Erfahrung ist kein Beleg. Es fehlen Vergleichsgruppe, objektive Messung und Überprüfbarkeit, und auch die Erwartung allein kann das Befinden verbessern (Placeboeffekt).</p></div>
+
+<h3>3. Materialbasierte Aufgabe, maximal 24 BE</h3>
+<p>Auf deinem Blatt steht oben von Hand „SA“ mit einem Kreuz. Frag nach, falls du nicht mehr weißt, ob das „kommt dran“ oder „kommt nicht dran“ heißt.</p>
+<ul><li>Du analysierst das Material und verknüpfst es mit deinem Fachwissen.</li><li>Du musst erkennen, welche Aspekte des Themas im Material stecken. Die Aufgabe nennt die genaue Anzahl der Materialbezüge.</li><li>Was nicht im Material vorkommt, musst du auch nicht erklären.</li><li>Schreib Fließtext, aber <b>ohne</b> Einleitung, Überleitungen und Fazit.</li></ul>
+<ol class="flow">
+<li><b>Fachlich einordnen.</b> Oberbegriffe klären, z. B. operantes Konditionieren nach Thorndike, Behaviorismus.</li>
+<li><b>Material nennen.</b> Welcher Aspekt steht wo? Mit Bildnummer oder Zitat und Zeile.</li>
+<li><b>Definieren.</b> Z. B. Gesetz der Bereitschaft, Effektgesetz, Frequenzgesetz.</li>
+<li><b>Verknüpfen und begründen.</b> „In Bild 1 ist das Gesetz der Bereitschaft erkennbar, denn …“</li></ol>
+</div>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
