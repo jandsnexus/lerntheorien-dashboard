@@ -1,155 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lerntheorien Dashboard</title>
-<meta name="claude:search" content="Lern-Dashboard für Pädagogik/Psychologie, 11. Klasse FOS: Lernbegriff, klassisches Konditionieren nach Pawlow und Lernen am Erfolg nach Thorndike. Drei Bereiche: Lernen mit Eselsbrücken und Selbsttest, Quiz im Kprim-Format und zwölf Übungsfälle mit Musterlösung und Zeilenbelegen. Ruhiges Apple-Design in Obsidianschwarz mit Glasflächen vor leichten Bergen, oben steht JADENNNNNNN??????????. Auch: Lernzettel, Study Guide.">
+<title>S.A.M. Gym</title>
+<meta name="description" content="Trainingsplan, Sätze, Gewicht und Fortschrittsbilder. Alles bleibt auf deinem Gerät.">
 <meta name="theme-color" content="#050506">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="S.A.M.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>#boot,.dock{display:none!important}</style></noscript>
 </head>
 <body>
-<svg id="mtn" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#050506" d="M0 0H1200V900H0Z"/><path fill="#0e0e12" d="M0 380L9 379L19 382L28 382L38 378L47 376L56 370L66 364L75 363L84 366L94 367L103 364L112 363L122 362L131 366L141 363L150 362L159 366L169 368L178 377L188 382L197 380L206 384L216 389L225 393L234 390L244 392L253 395L262 396L272 397L281 399L291 398L300 393L309 391L319 385L328 381L338 377L347 380L356 378L366 376L375 376L384 372L394 373L403 373L412 373L422 368L431 367L441 362L450 361L459 363L469 366L478 371L488 374L497 374L506 377L516 378L525 383L534 385L544 383L553 381L562 381L572 384L581 383L591 386L600 385L609 386L619 389L628 387L638 386L647 391L656 396L666 401L675 404L684 410L694 416L703 418L712 420L722 423L731 425L741 427L750 424L759 427L769 430L778 427L788 426L797 429L806 429L816 427L825 429L834 427L844 426L853 431L862 430L872 431L881 431L891 428L900 425L909 424L919 429L928 426L938 424L947 423L956 421L966 413L975 410L984 413L994 415L1003 417L1012 418L1022 416L1031 420L1041 419L1050 418L1059 420L1069 422L1078 428L1088 432L1097 433L1106 435L1116 435L1125 432L1134 434L1144 434L1153 431L1162 434L1172 431L1181 434L1191 437L1200 438V900H0Z"/><path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 380L9 379L19 382L28 382L38 378L47 376L56 370L66 364L75 363L84 366L94 367L103 364L112 363L122 362L131 366L141 363L150 362L159 366L169 368L178 377L188 382L197 380L206 384L216 389L225 393L234 390L244 392L253 395L262 396L272 397L281 399L291 398L300 393L309 391L319 385L328 381L338 377L347 380L356 378L366 376L375 376L384 372L394 373L403 373L412 373L422 368L431 367L441 362L450 361L459 363L469 366L478 371L488 374L497 374L506 377L516 378L525 383L534 385L544 383L553 381L562 381L572 384L581 383L591 386L600 385L609 386L619 389L628 387L638 386L647 391L656 396L666 401L675 404L684 410L694 416L703 418L712 420L722 423L731 425L741 427L750 424L759 427L769 430L778 427L788 426L797 429L806 429L816 427L825 429L834 427L844 426L853 431L862 430L872 431L881 431L891 428L900 425L909 424L919 429L928 426L938 424L947 423L956 421L966 413L975 410L984 413L994 415L1003 417L1012 418L1022 416L1031 420L1041 419L1050 418L1059 420L1069 422L1078 428L1088 432L1097 433L1106 435L1116 435L1125 432L1134 434L1144 434L1153 431L1162 434L1172 431L1181 434L1191 437L1200 438"/><path fill="#0b0b0e" d="M0 512L9 516L19 522L28 523L38 529L47 527L56 529L66 532L75 531L84 530L94 531L103 533L112 535L122 537L131 539L141 535L150 534L159 537L169 538L178 534L188 534L197 535L206 535L216 531L225 530L234 532L244 534L253 532L262 534L272 536L281 539L291 545L300 548L309 546L319 541L328 539L338 539L347 542L356 540L366 541L375 545L384 544L394 544L403 548L412 549L422 552L431 553L441 551L450 553L459 554L469 551L478 549L488 550L497 553L506 558L516 560L525 560L534 561L544 564L553 566L562 570L572 575L581 583L591 584L600 589L609 590L619 590L628 587L638 586L647 585L656 584L666 586L675 590L684 585L694 581L703 580L712 576L722 577L731 579L741 577L750 575L759 576L769 574L778 572L788 573L797 573L806 577L816 576L825 573L834 572L844 568L853 566L862 565L872 561L881 559L891 561L900 560L909 562L919 559L928 557L938 557L947 556L956 552L966 549L975 543L984 544L994 543L1003 545L1012 547L1022 545L1031 546L1041 546L1050 551L1059 553L1069 551L1078 552L1088 554L1097 557L1106 557L1116 554L1125 553L1134 553L1144 549L1153 546L1162 541L1172 536L1181 532L1191 530L1200 530V900H0Z"/><path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 512L9 516L19 522L28 523L38 529L47 527L56 529L66 532L75 531L84 530L94 531L103 533L112 535L122 537L131 539L141 535L150 534L159 537L169 538L178 534L188 534L197 535L206 535L216 531L225 530L234 532L244 534L253 532L262 534L272 536L281 539L291 545L300 548L309 546L319 541L328 539L338 539L347 542L356 540L366 541L375 545L384 544L394 544L403 548L412 549L422 552L431 553L441 551L450 553L459 554L469 551L478 549L488 550L497 553L506 558L516 560L525 560L534 561L544 564L553 566L562 570L572 575L581 583L591 584L600 589L609 590L619 590L628 587L638 586L647 585L656 584L666 586L675 590L684 585L694 581L703 580L712 576L722 577L731 579L741 577L750 575L759 576L769 574L778 572L788 573L797 573L806 577L816 576L825 573L834 572L844 568L853 566L862 565L872 561L881 559L891 561L900 560L909 562L919 559L928 557L938 557L947 556L956 552L966 549L975 543L984 544L994 543L1003 545L1012 547L1022 545L1031 546L1041 546L1050 551L1059 553L1069 551L1078 552L1088 554L1097 557L1106 557L1116 554L1125 553L1134 553L1144 549L1153 546L1162 541L1172 536L1181 532L1191 530L1200 530"/><path fill="#09090b" d="M0 627L9 632L19 635L28 634L38 637L47 640L56 646L66 649L75 654L84 659L94 659L103 659L112 662L122 665L131 666L141 672L150 675L159 681L169 684L178 685L188 687L197 688L206 690L216 690L225 690L234 693L244 694L253 691L262 691L272 692L281 691L291 690L300 686L309 683L319 677L328 672L338 671L347 671L356 667L366 664L375 665L384 664L394 664L403 666L412 667L422 666L431 662L441 661L450 662L459 661L469 658L478 659L488 660L497 661L506 663L516 665L525 668L534 669L544 672L553 671L562 674L572 672L581 672L591 675L600 677L609 677L619 674L628 670L638 669L647 667L656 669L666 672L675 671L684 669L694 668L703 667L712 667L722 670L731 674L741 676L750 676L759 679L769 679L778 681L788 682L797 680L806 679L816 677L825 679L834 679L844 677L853 674L862 675L872 677L881 678L891 680L900 679L909 675L919 674L928 676L938 676L947 681L956 682L966 682L975 681L984 682L994 681L1003 682L1012 687L1022 686L1031 685L1041 681L1050 680L1059 680L1069 678L1078 673L1088 670L1097 663L1106 657L1116 656L1125 651L1134 651L1144 650L1153 649L1162 645L1172 644L1181 643L1191 644L1200 644V900H0Z"/><path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 627L9 632L19 635L28 634L38 637L47 640L56 646L66 649L75 654L84 659L94 659L103 659L112 662L122 665L131 666L141 672L150 675L159 681L169 684L178 685L188 687L197 688L206 690L216 690L225 690L234 693L244 694L253 691L262 691L272 692L281 691L291 690L300 686L309 683L319 677L328 672L338 671L347 671L356 667L366 664L375 665L384 664L394 664L403 666L412 667L422 666L431 662L441 661L450 662L459 661L469 658L478 659L488 660L497 661L506 663L516 665L525 668L534 669L544 672L553 671L562 674L572 672L581 672L591 675L600 677L609 677L619 674L628 670L638 669L647 667L656 669L666 672L675 671L684 669L694 668L703 667L712 667L722 670L731 674L741 676L750 676L759 679L769 679L778 681L788 682L797 680L806 679L816 677L825 679L834 679L844 677L853 674L862 675L872 677L881 678L891 680L900 679L909 675L919 674L928 676L938 676L947 681L956 682L966 682L975 681L984 682L994 681L1003 682L1012 687L1022 686L1031 685L1041 681L1050 680L1059 680L1069 678L1078 673L1088 670L1097 663L1106 657L1116 656L1125 651L1134 651L1144 650L1153 649L1162 645L1172 644L1181 643L1191 644L1200 644"/><path fill="#070708" d="M0 670L9 669L19 669L28 667L38 667L47 666L56 665L66 666L75 668L84 668L94 665L103 667L112 667L122 667L131 670L141 668L150 668L159 668L169 671L178 673L188 675L197 675L206 673L216 672L225 674L234 677L244 678L253 677L262 677L272 677L281 680L291 682L300 682L309 682L319 683L328 681L338 681L347 683L356 686L366 686L375 687L384 686L394 686L403 686L412 687L422 688L431 689L441 691L450 692L459 692L469 693L478 689L488 689L497 683L506 680L516 676L525 675L534 674L544 673L553 670L562 668L572 668L581 666L591 668L600 669L609 671L619 672L628 674L638 673L647 673L656 675L666 673L675 674L684 673L694 675L703 672L712 670L722 670L731 670L741 670L750 667L759 668L769 669L778 671L788 670L797 667L806 668L816 669L825 669L834 668L844 670L853 674L862 675L872 676L881 680L891 684L900 685L909 688L919 689L928 693L938 694L947 694L956 694L966 696L975 699L984 704L994 707L1003 709L1012 711L1022 712L1031 717L1041 720L1050 723L1059 724L1069 726L1078 726L1088 727L1097 725L1106 726L1116 726L1125 728L1134 731L1144 734L1153 739L1162 743L1172 743L1181 744L1191 747L1200 751V900H0Z"/><path fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 670L9 669L19 669L28 667L38 667L47 666L56 665L66 666L75 668L84 668L94 665L103 667L112 667L122 667L131 670L141 668L150 668L159 668L169 671L178 673L188 675L197 675L206 673L216 672L225 674L234 677L244 678L253 677L262 677L272 677L281 680L291 682L300 682L309 682L319 683L328 681L338 681L347 683L356 686L366 686L375 687L384 686L394 686L403 686L412 687L422 688L431 689L441 691L450 692L459 692L469 693L478 689L488 689L497 683L506 680L516 676L525 675L534 674L544 673L553 670L562 668L572 668L581 666L591 668L600 669L609 671L619 672L628 674L638 673L647 673L656 675L666 673L675 674L684 673L694 675L703 672L712 670L722 670L731 670L741 670L750 667L759 668L769 669L778 671L788 670L797 667L806 668L816 669L825 669L834 668L844 670L853 674L862 675L872 676L881 680L891 684L900 685L909 688L919 689L928 693L938 694L947 694L956 694L966 696L975 699L984 704L994 707L1003 709L1012 711L1022 712L1031 717L1041 720L1050 723L1059 724L1069 726L1078 726L1088 727L1097 725L1106 726L1116 726L1125 728L1134 731L1144 734L1153 739L1162 743L1172 743L1181 744L1191 747L1200 751"/></svg>
-<nav class="glass" aria-label="Bereiche"><i class="pill"></i><a href="#lernen"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Lernen</a><a href="#quiz"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-4M12 6h8M4 13l2 2 3-4M12 13h8M12 19h8M4 19h4"/></svg>Quiz</a><a href="#faelle"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Fälle</a></nav>
-<main>
-<section id="lernen" class="view"><div class="w">
-<header class="hero"><h1 aria-label="JADENNNNNNN??????????"><span aria-hidden="true"><i style="--d:0ms">J</i><i style="--d:35ms">A</i><i style="--d:70ms">D</i><i style="--d:105ms">E</i><i style="--d:140ms">N</i><i style="--d:175ms">N</i><i style="--d:210ms">N</i><i style="--d:245ms">N</i><i style="--d:280ms">N</i><i style="--d:315ms">N</i><i style="--d:350ms">N</i></span><span class="q" aria-hidden="true"><i style="--d:385ms">?</i><i style="--d:420ms">?</i><i style="--d:455ms">?</i><i style="--d:490ms">?</i><i style="--d:525ms">?</i><i style="--d:560ms">?</i><i style="--d:595ms">?</i><i style="--d:630ms">?</i><i style="--d:665ms">?</i><i style="--d:700ms">?</i></span></h1><p>Lerntheorien · Pädagogik und Psychologie</p></header>
-<div class="bar-top"><div class="tabs" id="ltabs" role="group" aria-label="Kapitel"><i class="pill"></i><a href="#l-lernen">Lernen</a><a href="#l-klassisch">Pawlow</a><a href="#l-thorndike">Thorndike</a><a href="#l-vergleich">Vergleich</a></div>
-<button id="hide" aria-pressed="false" aria-label="Begriffe abdecken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Abdecken</span></button></div>
-<article id="l-lernen"><h2 class="lt">Was ist Lernen?</h2>
-<section class="easy glass"><p class="lab">Einfach gesagt</p><p>Du hast etwas gelernt, wenn du durch Erfahrung oder Üben dauerhaft etwas anders machst oder anders fühlst. Was von allein wächst, ist Reifung. Was von Geburt an da ist, ist angeboren.</p></section>
-<section class="memo glass"><p class="lab">Eselsbrücke</p><p class="big2">Am <b>ÄNDE</b> hast du gelernt.</p><div class="acro"><div><b>Ä</b><span>Änderung von Verhalten oder Erleben</span></div><div><b>N</b><span>Nicht beobachtbar, nur das Ergebnis</span></div><div><b>D</b><span>Dauerhaft, zumindest relativ</span></div><div><b>E</b><span>Erfahrung und Übung</span></div></div><p class="big2" style="margin-top:22px">Was <b>ratzfatz</b> von allein passiert, ist kein Lernen.</p><div class="acro"><div><b>R</b><span>Reifung: Muskeln, Nerven wachsen</span></div><div><b>A</b><span>Angeboren: Saugen, Greifen, Schreck</span></div><div><b>Z</b><span>Zustände: müde, krank, berauscht</span></div></div></section><section class="memo glass"><p class="lab">Merkbild aus der Krippe</p><div class="trio"><div><b>Hermine</b><span>läuft früh</span><em>Reifung + Lernen</em></div><div><b>Henry</b><span>weint beim Knall</span><em>angeboren</em></div><div><b>Anette</b><span>müde, zittrig</span><em>Zustand</em></div></div></section>
-<section class="glass pad"><div class="def"><small>Definition, wörtlich können</small><p>Lernen ist ein <span class="k">nicht beobachtbarer Prozess</span>, der durch <span class="k">Erfahrung und Übung</span> zustande kommt und durch den ein <span class="k">Verhalten sowie Erleben</span> <span class="k">relativ dauerhaft</span> erworben oder verändert und <span class="k">gespeichert</span> wird.</p></div>
-<p>Der Mensch ist ein lernendes Wesen und von Natur aus auf Lernen angewiesen. Lernen meint nicht nur Schulwissen. Für die Psychologie ist es zunächst der Aufbau neuer oder die Änderung bestehender Verhaltens- und Erlebensweisen als Folge von Erfahrung und Übung.</p></section>
-<section class="glass pad"><h3>Vier Merkmale, an denen du Lernen erkennst</h3>
-<ol>
-<li><span class="k">Nicht beobachtbar</span>: Sichtbar ist nur das Ergebnis, also das Verhalten. Zum Prozess gehören die Aneignung sowie die Verarbeitung und Speicherung von Informationen.</li>
-<li><span class="k">Aufbau oder Änderung</span> von Erlebens- und Verhaltensweisen.</li>
-<li><span class="k">Relativ dauerhaft</span>: über längere Zeit verfügbar. Gelingt etwas einmal zufällig und danach nicht mehr, wurde es nicht gelernt.</li>
-<li>Durch <span class="k">Erfahrung und Übung</span>: immer in Auseinandersetzung mit bestimmten Umweltsituationen.</li>
-</ol></section>
-<section class="glass pad"><h3>Was kein Lernen ist</h3>
-<div class="g2">
-<div class="box"><h4>Reifungsvorgänge</h4><p><span class="k">Nicht beobachtbare Prozesse</span> der Veränderung des Organismus aufgrund von <span class="k">genetischen Faktoren</span>. Sie sind innere Vorgänge, genetisch gesteuert, laufen nach inneren Gesetzmäßigkeiten ab und brauchen <span class="k">keine Erfahrung oder Übung</span>.</p><p>Beispiele: Entwicklung der Sprachmuskulatur oder des Nervengewebes.</p></div>
-<div class="box"><h4>Angeborene Reaktionsweisen</h4><p><span class="k">Reflexhaftes Verhalten</span>, das <span class="k">ab der Geburt</span> vorhanden und für das <span class="k">Überleben</span> des Kindes notwendig ist.</p><p>Beispiele: Saugen an der Mutterbrust, Greifreflex, Unlustschreien, Angst vor lauten Geräuschen.</p><p style="color:var(--dim)">Auf deinem Blatt als „nicht prüfungsrelevant“ markiert. Du brauchst es trotzdem, um bei Pawlow UCS und UCR zu verstehen.</p></div>
-<div class="box"><h4>Zustände des Organismus</h4><p><span class="k">Vorübergehende oder andauernde Zustände</span>, die nicht gelernt und nicht durch Übung entstanden sind.</p><p>Beispiele: Ermüdung, Rausch, Drogen, Krankheit.</p><p style="color:var(--dim)">Ebenfalls als „nicht prüfungsrelevant“ markiert.</p></div>
-</div></section>
-<section class="glass pad"><h3>Reifung und Lernen brauchen einander</h3>
-<p>Beide <span class="k">bedingen sich gegenseitig</span> und stehen in einer <span class="k">Wechselwirkung</span>. Durch Reifung sind bestimmte Funktionen des Organismus vorhanden, damit Lernprozesse überhaupt wirken. Fehlt umgekehrt Förderung durch Übung, bleiben Reifung und Entwicklung zurück.</p>
-<p>Für Erzieherinnen und Erzieher heißt das: Förderung ist in <span class="k">optimalen Zeiträumen</span> am erfolgreichsten. Zu frühes Training, das Lernen beschleunigen soll, oder zu spät beginnende Förderung birgt das Risiko, dass der Zeitraum verstreicht, in dem das Kind für bestimmte Verhaltensweisen besonders empfänglich ist.</p></section>
-<section class="glass pad"><h3>Wie gelernt wird</h3>
-<div class="g2">
-<div class="box"><h4>Intentionales Lernen</h4><p><span class="k">Beabsichtigt.</span> <b>Selbstgesteuert</b>: Die Person lernt mit Absicht und ohne Hilfe anderer. <b>Fremdgesteuert</b>: Andere unterstützen und lösen bewusst bestimmte Lernprozesse aus.</p></div>
-<div class="box"><h4>Funktionales Lernen</h4><p><span class="k">Zufällig, ungeplant, ohne Absicht</span> und meist unbewusst.</p></div>
-</div></section>
-<section class="glass pad"><h3>Teste dich</h3><p class="dim sm">Sag die Antwort erst laut, dann tippe. Abrufen merkt man sich besser als nochmal Lesen.</p><div class="self" data-t="L"></div></section>
-<a class="btn next" href="#l-klassisch">Weiter zu Pawlow</a></article>
-<article id="l-klassisch"><h2 class="lt">Klassisches Konditionieren nach Pawlow</h2>
-<section class="easy glass"><p class="lab">Einfach gesagt</p><p>Etwas, das dir egal war, kommt mehrmals zusammen mit etwas Starkem. Danach reicht das Egale allein, und du reagierst. Beispiel Zahnarzt: Das Bohren tut weh, dabei surrt der Bohrer. Später macht dir schon das Surren Angst.</p></section>
-<section class="memo glass"><p class="lab">Eselsbrücken</p><div class="acro"><div><b>W</b><span>Pawlow schreibt man mit W wie Wau, wegen des Hundes.</span></div><div><b>U</b><span>U wie Ur: UCS und UCR sind von Anfang an da, angeboren.</span></div><div><b>C</b><span>C wie Code gelernt: CS und CR gibt es erst nach dem Lernen.</span></div><div><b>=</b><span>NS und CS sind derselbe Reiz, nur vorher und nachher.</span></div></div><p class="big2" style="margin-top:22px">Die zwei Gesetze</p><div class="acro"><div><b>K</b><span>Kontiguität klingt wie Kontakt: Beide Reize sind sich nah, zeitlich und räumlich.</span></div><div><b>G</b><span>Generalisierung klingt wie generell: Was ähnlich aussieht, wirkt auch.</span></div></div><p class="big2" style="margin-top:22px">Höhere Ordnung ist wie Stille Post: Ein gelernter Reiz gibt seine Wirkung an den nächsten weiter.</p></section><section class="glass pad"><h3>Schritt für Schritt</h3><p class="dim sm">Wähle ein Beispiel und tippe dich durch die vier Schritte.</p><div class="chips" id="ex"></div>
-<div class="sig"><div class="c"><div class="nd" id="n1"></div><div class="nd" id="n2"></div></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="p1" d="M0 25C55 25 45 50 100 50"/><path id="p2" d="M0 75C55 75 45 50 100 50"/></svg><div class="nd mid" id="n3"></div></div>
-<div class="tabs" id="steps"><i class="pill"></i><button>1 Angeboren</button><button>2 Neutral</button><button>3 Koppeln</button><button>4 Gelernt</button></div><div class="out" id="so" aria-live="polite"></div></section>
-<section class="glass pad"><div class="def"><small>Definition, wörtlich können</small><p>Klassisches Konditionieren bezeichnet den Prozess der <span class="k">wiederholten Koppelung</span> eines <span class="k">neutralen Reizes</span> mit einem <span class="k">unbedingten Reiz</span>. Dabei wird der ursprünglich neutrale Reiz zu einem <span class="k">bedingten Reiz</span>, der eine <span class="k">bedingte Reaktion</span> auslöst.</p></div>
-<p><b>Einordnung:</b> Die Theorie geht auf Iwan Petrowitsch Pawlow zurück und gehört zum <span class="k">Behaviorismus</span>. „Klassisch“ heißt sie, weil sie eine erste und grundlegende Lerntheorie der Psychologie ist. „Bedingt“ und „konditioniert“ bedeuten dasselbe, ebenso „unbedingt“ und „unkonditioniert“.</p>
-<div class="box"><h4 style="margin-top:0">Zu Pawlow</h4><p>Geboren am 14. September 1849 in Rjasan, Professor an der Militärmedizinischen Akademie in St. Petersburg, Nobelpreis für Physiologie 1904, gestorben am 27. Februar 1936 in St. Petersburg. Bei seiner Forschung fiel ihm auf, dass Hunde nicht erst beim Futter Speichel absonderten, sondern schon, wenn sie die futtergebende Person sahen oder ihre Schritte hörten.</p></div></section>
-<section class="glass pad"><h3>Die fünf Grundbegriffe</h3>
-<dl>
-<dt>UCS, unbedingter Reiz (unconditioned stimulus)</dt><dd>Reiz, der <span class="k">ohne vorangegangenen Lernprozess</span> eine angeborene Reaktion auslöst.</dd>
-<dt>UCR, unbedingte Reaktion (unconditioned response)</dt><dd><span class="k">Angeborene Reaktion</span>, die durch den UCS automatisch ausgelöst wird.</dd>
-<dt>NS, neutraler Reiz (neutral stimulus)</dt><dd>Reiz, der zu <span class="k">keiner spezifischen Reaktion</span> führt.</dd>
-<dt>CS, bedingter Reiz (conditioned stimulus)</dt><dd><span class="k">Ursprünglich neutraler Reiz</span>, der aufgrund mehrmaliger Koppelung mit einem UCS eine gelernte Reaktion bewirkt.</dd>
-<dt>CR, bedingte Reaktion (conditioned response)</dt><dd><span class="k">Erlernte Reaktion</span>, die durch den CS ausgelöst wird.</dd>
-</dl></section>
-<section class="glass pad"><h3>Der Pawlowsche Hund: Konditionieren 1. Ordnung</h3>
-<p>Pawlow schnallte einen Hund auf einem Labortisch fest und maß mit einer Apparatur am Maul die Speichelabsonderung. Auf Futter speichelte der Hund sofort. Auf einen Glockenton reagierte er zunächst nicht. Dann ging der Glockenton dem Futter wiederholt direkt voraus. Nach einiger Zeit speichelte der Hund schon beim Ton, weil er gelernt hatte, dass Ton und Futter zusammenhängen. Später wurde die Theorie auf den Menschen übertragen.</p>
-<table class="sch"><tr><td><b class="c">UCS</b><span class="k">Futter</span></td><td><b class="c">UCR</b><span class="k">Speichelfluss</span>, angeboren</td></tr><tr><td><b class="c">NS</b><span class="k">Glockenton</span></td><td>keine spezifische Reaktion</td></tr><tr><td><b class="c">UCS + NS (Kontiguität)</b><span class="k">Futter + Glockenton</span></td><td><b class="c">UCR</b><span class="k">Speichelfluss</span></td></tr><tr><td><b class="c">CS</b><span class="k">Glockenton</span></td><td><b class="c">CR</b><span class="k">Speichelfluss</span>, erlernt</td></tr></table>
-<div class="def"><small>Merke</small><p>Das klassische Konditionieren 1. Ordnung braucht immer eine <span class="k">angeborene Reiz-Reaktions-Verbindung</span>, also einen Reiz, der automatisch eine Reaktion auslöst (Reflexe und reflexartige, emotionale Reaktionen). Beispiel: lauter Ton → Angstreaktion.</p></div></section>
-<section class="glass pad"><h3>Zwei Gesetze</h3>
-<div class="g2">
-<div class="box"><h4>Gesetz der Kontiguität</h4><p>Eine Konditionierung erfolgt erst, wenn NS und UCS <span class="k">(meist) mehrmals</span> miteinander bzw. zeitlich kurz nacheinander auftreten und <span class="k">räumlich beieinander</span> liegen.</p><p><b>Ausnahme:</b> Manchmal reicht eine <span class="k">einmalige Koppelung</span>, besonders bei <span class="k">Ängsten</span>, z. B. Angst vor Hunden nach einem Hundebiss.</p></div>
-<div class="box"><h4>Gesetz der Reizgeneralisierung</h4><p>Ein Reiz, der mit dem bedingten Reiz <span class="k">Ähnlichkeit</span> hat, löst <span class="k">ebenfalls die bedingte Reaktion</span> aus.</p><p>Beispiel Marie: Sie weint auch bei der Vertretung, weil diese wie Frau Grobe eine große, runde Hornbrille und braune Haare hat.</p></div>
-</div></section>
-<section class="glass pad"><h3>Konditionieren höherer Ordnung</h3>
-<p>Es baut nicht auf einer angeborenen, sondern auf einer <span class="k">bereits erlernten Reiz-Reaktions-Verbindung</span> auf. Der bedingte Reiz aus der 1. Ordnung (<span class="k">CS₁</span>) wird mit einem weiteren neutralen Reiz (<span class="k">NS₂</span>) gekoppelt. So entsteht ein weiterer bedingter Reiz (<span class="k">CS₂</span>), der eine weitere erlernte Reaktion auslöst (<span class="k">CR₂</span>). Das geht in immer höheren Ordnungen weiter: CS₂ mit NS₃ ergibt CS₃.</p>
-<div class="g2">
-<table class="sch" style="margin:0"><caption>1. Ordnung: Angst vor Spritzen</caption><tr><td><b class="c">UCS</b><span class="k">Stich, Schmerz</span></td><td><b class="c">UCR</b><span class="k">Angstreaktion</span>, angeboren</td></tr><tr><td><b class="c">NS</b><span class="k">Spritze</span></td><td>keine bestimmte Reaktion</td></tr><tr><td><b class="c">UCS + NS</b><span class="k">Schmerz + Spritze</span></td><td><b class="c">UCR</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">CS</b><span class="k">Spritze</span></td><td><b class="c">CR</b><span class="k">Angstreaktion</span>, erlernt</td></tr></table>
-<table class="sch" style="margin:0"><caption>Höhere Ordnung: Angst vor dem Arzt</caption><tr><td><b class="c">CS₁</b><span class="k">Spritze</span></td><td><b class="c">CR₁</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">NS₂</b><span class="k">Arzt</span></td><td>keine bestimmte Reaktion</td></tr><tr><td><b class="c">CS₁ + NS₂</b><span class="k">Spritze + Arzt</span></td><td><b class="c">CR₁</b><span class="k">Angstreaktion</span></td></tr><tr><td><b class="c">CS₂</b><span class="k">Arzt</span></td><td><b class="c">CR₂</b><span class="k">Angstreaktion</span></td></tr></table>
-</div></section>
-<section class="glass pad"><h3>Teste dich</h3><p class="dim sm">Sag die Antwort erst laut, dann tippe. Abrufen merkt man sich besser als nochmal Lesen.</p><div class="self" data-t="K"></div></section>
-<a class="btn next" href="#l-thorndike">Weiter zu Thorndike</a></article>
-<article id="l-thorndike"><h2 class="lt">Lernen am Erfolg nach Thorndike</h2>
-<section class="easy glass"><p class="lab">Einfach gesagt</p><p>Du probierst herum. Was klappt, machst du wieder. Was nichts bringt, lässt du weg. Beispiel: Du drückst so lange an der Fernbedienung herum, bis der Ton angeht. Beim nächsten Mal nimmst du gleich die richtige Taste.</p></section>
-<section class="memo glass"><p class="lab">Eselsbrücke</p><p class="big2"><b>Bock, Erfolg, Fleiß</b></p><div class="acro"><div><b>B</b><span>Bereitschaft heißt Bock haben: Ohne Bedürfnis wird nichts gelernt.</span></div><div><b>E</b><span>Effekt heißt Erfolg: Was sich lohnt, bleibt. Was nichts bringt, fliegt raus.</span></div><div><b>F</b><span>Frequenz heißt Fleiß: Oft üben festigt, nie üben lässt es verblassen.</span></div></div><p class="big2" style="margin-top:22px">Thorndike wie Tür: Die Katze probiert, bis die Tür aufgeht.</p></section><section class="glass pad"><h3>Thorndikes Katze zum Ausprobieren</h3><div class="bars2" id="cb2" role="img" aria-label="Versuche je Durchgang"></div><p class="dim sm" style="margin:8px 0 12px">Versuche je Durchgang. Vereinfachtes Modell, keine echten Messwerte.</p><div class="acts" id="acts"></div><div class="out" id="co" aria-live="polite"></div><div class="row" style="margin-top:12px"><button class="btn" id="run">Nächster Durchgang</button><button id="sat" aria-pressed="false">Katze ist satt</button><button id="rest">Lange Pause</button></div></section>
-<section class="glass pad"><div class="def"><small>Definition, auch „Lernen durch Versuch und Irrtum“</small><p>Mit Lernen am Erfolg werden alle Lernprozesse bezeichnet, in deren Verlauf ein <span class="k">zufällig erfolgreiches Verhalten</span> <span class="k">beibehalten</span> wird, während <span class="k">erfolglose Verhaltensweisen</span> <span class="k">allmählich abnehmen</span> und schließlich gar nicht mehr gezeigt werden.</p></div>
-<div class="box"><p><b>Einordnung:</b> Edward L. Thorndikes Theorie gehört zum <span class="k">operanten Konditionieren</span> und damit zum <span class="k">Behaviorismus</span>: Nur beobachtbares Verhalten kann wissenschaftlich untersucht werden, der Mensch gilt als <span class="k">Black Box</span>.</p><p>Das klassische Konditionieren betont die Reize, die <span class="k">vor</span> einem Verhalten auftreten. Das operante Konditionieren begründet, welche Bedeutung die <span class="k">anschließenden Konsequenzen</span> haben: Sie bestimmen, wie wahrscheinlich das Verhalten in Zukunft auftritt.</p></div></section>
-<section class="glass pad"><h3>Das Katzenexperiment</h3>
-<p><span class="tag">Ergänzt</span>Eine hungrige Katze sitzt in einem Käfig, draußen liegt Futter. Sie probiert vieles aus: kratzen, beißen, miauen. Zufällig betätigt sie den Mechanismus, die Tür geht auf, sie kommt an das Futter. Bei jeder Wiederholung lässt sie erfolglose Versuche mehr weg und öffnet die Tür schneller. Aus dem Experiment leitete Thorndike drei Gesetzmäßigkeiten ab:</p>
-<div class="g2">
-<div class="box"><h4>Gesetz der Bereitschaft</h4><p>Gelernt wird nur, wenn im Organismus eine <span class="k">Bereitschaft zum Lernen</span> vorhanden ist. Das ist der Fall, wenn ein <span class="k">Bedürfnis</span> vorliegt: Das Individuum will einen <span class="k">angenehmen Zustand herstellen oder aufrechterhalten</span> oder einen <span class="k">unangenehmen Zustand beseitigen, vermeiden oder beenden</span>.</p></div>
-<div class="box"><h4>Effektgesetz</h4><p>Aus einer <span class="k">Fülle von Verhaltensweisen</span> werden auf Dauer nur solche wieder gezeigt, die für den Organismus <span class="k">befriedigende Konsequenzen</span> nach sich ziehen. Verhaltensweisen ohne befriedigende Konsequenzen werden <span class="k">nicht wieder gezeigt</span>.</p></div>
-<div class="box"><h4>Frequenzgesetz</h4><p>Das zum Erfolg führende Verhalten wird erst durch eine gewisse Häufigkeit an <span class="k">Übung bzw. Wiederholung</span> erlernt. Durch <span class="k">mangelnde Übung</span> wird es wieder abgebaut und verlernt.</p></div>
-</div></section>
-<section class="glass pad"><h3>Teste dich</h3><p class="dim sm">Sag die Antwort erst laut, dann tippe. Abrufen merkt man sich besser als nochmal Lesen.</p><div class="self" data-t="T"></div></section>
-<a class="btn next" href="#l-vergleich">Weiter zum Vergleich</a></article>
-<article id="l-vergleich"><h2 class="lt">Das wird gern verwechselt</h2>
-<section class="easy glass"><p class="lab">Einfach gesagt</p><p>Pawlow fragt: Was kam davor? Thorndike fragt: Was kam danach?</p></section>
-<section class="memo glass"><p class="lab">Welche Theorie passt?</p><div class="duo"><div><b>Pawlow</b><p>Fragt: Was kam <b>davor</b>?</p><p class="dim">Dir passiert etwas: Angst, Ekel, Weinen, Speichel.</p></div><div><b>Thorndike</b><p>Fragt: Was kam <b>danach</b>?</p><p class="dim">Du tust etwas: ausprobieren, Erfolg, wiederholen.</p></div></div></section>
-<section class="glass pad"><div class="g2" style="margin-top:18px">
-<div class="box"><h4>UCS und CS</h4><p>Der UCS wirkt <span class="k">von Geburt an</span>, der CS <span class="k">erst nach dem Lernen</span>. NS und CS sind immer <span class="k">derselbe Reiz</span>, nur vor und nach dem Lernprozess.</p></div>
-<div class="box"><h4>Kontiguität und Reizgeneralisierung</h4><p>Kontiguität erklärt, <span class="k">wie</span> die Verknüpfung entsteht: NS und UCS treten nah beieinander auf. Reizgeneralisierung erklärt, warum danach auch <span class="k">ähnliche Reize</span> wirken.</p></div>
-<div class="box"><h4>1. und höhere Ordnung</h4><p>1. Ordnung startet mit einer <span class="k">angeborenen</span> Verbindung (UCS → UCR). Höhere Ordnung startet mit einer <span class="k">erlernten</span> (CS₁ → CR₁).</p></div>
-<div class="box"><h4>Effektgesetz und Frequenzgesetz</h4><p>Effekt: Es zählt, ob die <span class="k">Konsequenz befriedigend</span> ist. Frequenz: Es zählt, wie oft das erfolgreiche Verhalten <span class="k">wiederholt</span> wird.</p></div>
-</div></section>
-<section class="glass pad"><h3>Pawlow und Thorndike im direkten Vergleich</h3>
-<table class="cmp"><thead><tr><th></th><th>Pawlow</th><th>Thorndike</th></tr></thead><tbody>
-<tr><th>Theorie</th><td>Klassisches Konditionieren</td><td>Lernen am Erfolg (operantes Konditionieren)</td></tr>
-<tr><th>Blick auf</th><td>Reize <b>vor</b> dem Verhalten</td><td>Konsequenzen <b>nach</b> dem Verhalten</td></tr>
-<tr><th>Gelernt wird</th><td>eine Reaktion auf einen neuen Reiz</td><td>welches Verhalten sich lohnt</td></tr>
-<tr><th>Grundlage</th><td>angeborene Reflexe und Gefühlsreaktionen</td><td>aktiv ausprobiertes Verhalten</td></tr>
-<tr><th>Gesetze</th><td>Kontiguität, Reizgeneralisierung</td><td>Bereitschaft, Effekt, Frequenz</td></tr>
-<tr><th>Tier</th><td>Hund mit Glocke</td><td>Katze im Käfig</td></tr>
-<tr><th>Typische Frage</th><td>Warum löst X Angst oder Ekel aus?</td><td>Warum macht jemand etwas immer wieder?</td></tr>
-</tbody></table></section>
-<a class="btn next" href="#quiz">Jetzt das Quiz</a></article>
+<div id="boot" aria-hidden="true"></div>
+<a class="skip" href="#main">Zum Inhalt</a>
 
-<p class="note">„Ergänzt“ heißt: stand nicht auf deinen Blättern. „Korrigiert“ heißt: stand dort anders. Alles andere ist dein Original.</p>
-</div></section>
+<header class="top">
+<a class="brand" href="#heute" aria-label="S.A.M., zur Startseite"><span class="brand-mark"></span><span class="brand-name">S.A.M.</span></a>
+<div id="top-status"></div>
+<button class="btn btn--icon btn--ghost" id="open-settings" type="button" aria-label="Einstellungen"><svg class="ico"><use href="#i-gear"></use></svg></button>
+</header>
 
-<section id="quiz" class="view" hidden><div class="w"><h2 class="lt">Quiz</h2><p class="dim">Wie in der Prüfung: Bei „Richtig oder falsch“ entscheidest du jede Aussage einzeln.</p>
-<div class="tabs" id="qm"><i class="pill"></i><button>Richtig oder falsch</button><button>Begriff zuordnen</button></div>
-<div id="qb" class="glass pad"></div></div></section>
-
-<section id="faelle" class="view" hidden><div class="w">
-<div id="fl"><h2 class="lt">Fälle</h2><p class="dim">Schreib erst selbst, dann vergleiche. In den Lösungen ist die Theorie weiß, der <span class="t">Transfer violett</span> und jeder Textbezug <span class="zl">(Z. 4)</span> markiert. Die zitierten Zeilen leuchten im Text auf.</p>
-<a class="glass tipp" href="#f-tipps"><b>So schreibst du eine Lösung</b><span>Aufbau, Bewertung, Textbezug</span></a><div id="flist"></div></div>
-<div id="f-tipps" hidden><a class="back" href="#faelle">Alle Fälle</a><h2 class="lt">So schreibst du eine Lösung</h2><p style="margin-top:10px">Neue Prüfungsformate, gültig ab dem Schuljahr 2026/27. In Schulaufgabe (SA) und Kurzarbeit (KA) können die drei Aufgabentypen variiert und kombiniert werden.</p>
-<section class="glass pad"><h3>Textbezug richtig setzen</h3><p><span class="tag">Ergänzt</span>Der Transfer zählt dreifach, und ohne Textbeleg ist er nichts wert. So geht es:</p><ol class="flow"><li><b>Wörtlich zitieren:</b> „zuckt zusammen und beginnt zu weinen“ (Z. 10)</li><li><b>Sinngemäß:</b> Marie weint jedes Mal (vgl. Z. 13)</li><li><b>Zwei Zeilen:</b> (Z. 8 f.), mehr als zwei: (Z. 21–23)</li><li><b>Fachbegriff direkt dahinter:</b> Frau Grobe (NS), das Anschreien (UCS)</li><li><b>Pro Begriff ein Beleg.</b> Kein Begriff ohne Zeile.</li></ol></section>
-<section class="glass pad"><h3>1. Situationsbasierte Aufgabe</h3>
-<ul><li>Alle Aufgaben beziehen sich auf <b>eine</b> Lernsituation.</li><li>Zwischen zwei Aufgaben zu zwei Theorien wählen kannst du <b>nur im Fachabitur</b>.</li><li>„<b>Erklären Sie …</b>“ heißt: Eine Theorie wird abgefragt.</li><li>„<b>Verdeutlichen Sie …</b>“ oder „<b>erläutern Sie …</b>“ heißt: Es wird keine Theorie abgefragt.</li><li><b>Neu:</b> Du musst kein Beispiel mehr selbst weiterentwickeln.</li></ul>
-<h4>So wird bewertet</h4>
-<div class="bars"><div style="width:44%">Darstellung ×1</div><div style="width:70%">Kenntnisse ×2</div><div style="width:100%">Anwendung und Transfer ×3</div></div>
-<p>Der Transfer zählt so viel wie Darstellung und Kenntnisse zusammen. Nur Definitionen aufzuschreiben reicht also nicht.</p>
-<h4>Aufbau deiner Antwort</h4>
-<ol class="flow">
-<li><b>Einleitung.</b> „Im Folgenden wird mit Hilfe der relevanten Annahmen der Theorie des Klassischen Konditionierens nach I. Pawlow erklärt, warum …“</li>
-<li><b>Theoretische Einordnung.</b> Vertreter, Behaviorismus, Definition der Theorie.</li>
-<li><b>Begriffe klären.</b> Nur die, die du für den Fall brauchst.</li>
-<li><b>Transfer.</b> Jeden Begriff mit einer Textstelle verknüpfen: Abkürzung in Klammern, Zitat oder „vgl.“ mit Zeilenangabe.</li></ol></section><section class="glass pad"><h3>2. Kprim-Aufgabe</h3>
-<p><span class="tag">Ergänzt</span>Dieses Blatt war nicht bei deinen Fotos. Allgemein gilt: Zu einer Frage gibt es vier Aussagen, und du entscheidest bei jeder einzeln, ob sie richtig oder falsch ist. Es können null bis vier Aussagen stimmen. Wie deine Lehrkraft Punkte vergibt, schau bitte auf dem Blatt nach.</p>
-<div class="box"><h4 style="margin-top:0">Tipp zu den Heilsteinen</h4><p><span class="tag">Ergänzt</span>Im Text zu Nico und Susi (Z. 12–17) empfiehlst du Nico einen Heilstein, weil es dir selbst seit einigen Wochen besser geht. Vermutlich gehört die Kprim-Aufgabe dazu und prüft, ob du Alltagswissen von Wissenschaft unterscheidest: Eine einzelne eigene Erfahrung ist kein Beleg. Es fehlen Vergleichsgruppe, objektive Messung und Überprüfbarkeit, und auch die Erwartung allein kann das Befinden verbessern (Placeboeffekt).</p></div></section><section class="glass pad"><h3>3. Materialbasierte Aufgabe, maximal 24 BE</h3>
-<p>Auf deinem Blatt steht oben von Hand „SA“ mit einem Kreuz. Frag nach, falls du nicht mehr weißt, ob das „kommt dran“ oder „kommt nicht dran“ heißt.</p>
-<ul><li>Du analysierst das Material und verknüpfst es mit deinem Fachwissen.</li><li>Du musst erkennen, welche Aspekte des Themas im Material stecken. Die Aufgabe nennt die genaue Anzahl der Materialbezüge.</li><li>Was nicht im Material vorkommt, musst du auch nicht erklären.</li><li>Schreib Fließtext, aber <b>ohne</b> Einleitung, Überleitungen und Fazit.</li></ul>
-<ol class="flow">
-<li><b>Fachlich einordnen.</b> Oberbegriffe klären, z. B. operantes Konditionieren nach Thorndike, Behaviorismus.</li>
-<li><b>Material nennen.</b> Welcher Aspekt steht wo? Mit Bildnummer oder Zitat und Zeile.</li>
-<li><b>Definieren.</b> Z. B. Gesetz der Bereitschaft, Effektgesetz, Frequenzgesetz.</li>
-<li><b>Verknüpfen und begründen.</b> „In Bild 1 ist das Gesetz der Bereitschaft erkennbar, denn …“</li></ol></section>
-<section class="glass pad"><h3>Teste dich</h3><div class="self" data-t="P"></div></section></div>
-<div id="cv" hidden></div>
-</div></section>
+<main id="main" tabindex="-1">
+<noscript><p class="empty">Diese App braucht JavaScript. Schalte es im Browser ein und lade die Seite neu.</p></noscript>
+<section class="view" data-view="heute" aria-label="Heute"></section>
+<section class="view" data-view="training" aria-label="Training" hidden></section>
+<section class="view" data-view="fortschritt" aria-label="Fortschritt" hidden></section>
+<section class="view" data-view="koerper" aria-label="Körper" hidden></section>
 </main>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+
+<nav class="dock" aria-label="Hauptmenü">
+<a href="#heute" aria-current="page"><svg class="ico"><use href="#i-home"></use></svg><span>Heute</span></a>
+<a href="#training"><svg class="ico"><use href="#i-dumbbell"></use></svg><span>Training</span></a>
+<a href="#fortschritt"><svg class="ico"><use href="#i-chart"></use></svg><span>Fortschritt</span></a>
+<a href="#koerper"><svg class="ico"><use href="#i-body"></use></svg><span>Körper</span></a>
+</nav>
+
+<div id="resttimer" class="resttimer" role="timer" aria-label="Pause" hidden></div>
+<dialog id="sheet"><div id="sheet-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11L12 3l9 8M5.5 9.5V20.5h13V9.5M10 20.5v-6h4v6"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M8 12h8M8 6H5v12h3zM16 6h3v12h-3zM5 9H2v6h3M19 9h3v6h-3"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 3 3 6-8M16 6h4v4"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><path d="M12 2.5l2 1.5v2.5l-2 1.5-2-1.5V4zM4.5 13L6.5 9.5 12 10.5l5.5-1L19.5 13M8.5 10.2L9.5 16v5.5M15.5 10.2L14.5 16v5.5M9.5 15.5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.2 2.5h3.6l.6 2.7 1.9 1.1 2.7-.9 1.8 3.1-2.1 1.9v2.3l2.1 1.9-1.8 3.1-2.7-.9-1.9 1.1-.6 2.7h-3.6l-.6-2.7-1.9-1.1-2.7.9-1.8-3.1 2.1-1.9v-2.3L3.2 8.5l1.8-3.1 2.7.9 1.9-1.1zM12 8.7l2.9 1.65v3.3L12 15.3l-2.9-1.65v-3.3z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 14.5L12 7.5l7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9.5l7 7 7-7"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M12 6.5l5 2 2.2 5-2.2 5-5 2-5-2-2.2-5 2.2-5zM12 10v3.5l2.5 1.5M9.5 2.5h5M12 2.5v4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7.5h4.5L9.5 4.5h5l2 3H21v12H3zM12 9.5l3 1.7v3.6l-3 1.7-3-1.7v-3.6z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 2.5l8 4.5v10l-8 4.5L4 17V7zM12 11v6M12 7v.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12.5 8L7 20z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12M7 11l5 5 5-5M4 20.5h16"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 8.5l5-5 5 5M4 20.5h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 3.5l5 2 2 5-2 5-5 2-5-2-2-5 2-5zM16 16l5 5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V10l-5 4.5L7 10zM7 5.5H3.5V8L7 10.5M17 5.5h3.5V8L17 10.5M12 14.5v4M8 20.5h8"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 2.5L18.5 11v5L14.5 21h-5l-4-4.5V12l3-3.5 1.5 2.5zM12 14l2 3-2 3.5L10 17z"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 4h16l1 16.5H3zM8 7.5h8l-1.5 4h-5zM12 11.5l1.5-3"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5zM15 3.5v4h4M8.5 12h7M8.5 16h5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></symbol>
+</defs></svg>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/store.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
